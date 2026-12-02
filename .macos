@@ -338,14 +338,22 @@ spotlight_exclusions=(
   "$HOME/.cache"
   "$HOME/Library/Caches"
 )
-sudo /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" &> /dev/null ||
-  sudo /usr/libexec/PlistBuddy -c "Add :Exclusions array" "$spotlight_plist"
-for dir in "${spotlight_exclusions[@]}"; do
-  sudo /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" | grep -qxF "    $dir" ||
-    sudo /usr/libexec/PlistBuddy -c "Add :Exclusions: string $dir" "$spotlight_plist"
-done
-sudo mdutil -a -i on > /dev/null
-sudo killall mds &> /dev/null
+if sudo test -w "$spotlight_plist"; then
+  sudo /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" &> /dev/null ||
+    sudo /usr/libexec/PlistBuddy -c "Add :Exclusions array" "$spotlight_plist"
+  for dir in "${spotlight_exclusions[@]}"; do
+    sudo /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" | grep -qxF "    $dir" ||
+      sudo /usr/libexec/PlistBuddy -c "Add :Exclusions: string $dir" "$spotlight_plist"
+  done
+  sudo mdutil -a -i on > /dev/null
+  sudo killall mds &> /dev/null
+else
+  # Without Full Disk Access the file is blocked, also for root.
+  # Do not turn indexing on before the exclusions exist.
+  echo "Spotlight: cannot edit $spotlight_plist (give the terminal Full Disk Access)."
+  echo "Add these in System Settings > Spotlight > Search Privacy, then run: sudo mdutil -a -i on"
+  printf '  %s\n' "${spotlight_exclusions[@]}"
+fi
 
 ###############################################################################
 # Kill affected applications                                                  #
