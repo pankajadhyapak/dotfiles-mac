@@ -299,9 +299,53 @@ defaults write com.apple.dock persistent-others -array
 # Spotlight                                                                   #
 ###############################################################################
 
-# Turn indexing off on all volumes. Tinycast finds apps without the index.
-# Finder, Mail and System Settings search stop working. Undo: -i on
-sudo mdutil -a -i off
+# Keep indexing on: mas, Finder, Mail and System Settings search need it.
+# Exclude code, build output and package caches instead. Spotlight has no
+# pattern rules (such as .git), so exclude whole folders.
+# Keep ~/Library/Developer/Xcode/Archives indexed: Xcode finds archives and dSYMs with it.
+# The terminal needs Full Disk Access to change this file.
+spotlight_plist=/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist
+spotlight_exclusions=(
+  # Code
+  "$HOME/code"
+  "$HOME/work"
+  "$HOME/mcps"
+  "$HOME/ai_tools"
+  "$HOME/.t3/worktrees"
+  # Go
+  "$HOME/go"
+  "$HOME/.gobrew"
+  # JavaScript
+  "$HOME/.npm"
+  # Rust
+  "$HOME/.cargo"
+  "$HOME/.rustup"
+  # Java and Android
+  "$HOME/.gradle"
+  "$HOME/.android"
+  "$HOME/Library/Android"
+  # Dart and Flutter
+  "$HOME/.pub-cache"
+  "$HOME/.dartServer"
+  # Xcode
+  "$HOME/Library/Developer/Xcode/DerivedData"
+  "$HOME/Library/Developer/Xcode/iOS DeviceSupport"
+  "$HOME/Library/Developer/CoreSimulator"
+  # Editors
+  "$HOME/.vscode"
+  "$HOME/Library/Application Support/JetBrains"
+  # General caches
+  "$HOME/.cache"
+  "$HOME/Library/Caches"
+)
+sudo /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" &> /dev/null ||
+  sudo /usr/libexec/PlistBuddy -c "Add :Exclusions array" "$spotlight_plist"
+for dir in "${spotlight_exclusions[@]}"; do
+  sudo /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" | grep -qxF "    $dir" ||
+    sudo /usr/libexec/PlistBuddy -c "Add :Exclusions: string $dir" "$spotlight_plist"
+done
+sudo mdutil -a -i on > /dev/null
+sudo killall mds &> /dev/null
 
 ###############################################################################
 # Kill affected applications                                                  #
