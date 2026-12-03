@@ -264,8 +264,6 @@ cask "tailscale-app"
 cask "the-unarchiver"
 # Application launcher and productivity tool
 cask "tinycast"
-# Google Chromium, sans integration with Google
-cask "ungoogled-chromium"
 # Open-source code editor
 cask "visual-studio-code"
 # Multimedia player
