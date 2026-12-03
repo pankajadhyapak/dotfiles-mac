@@ -1,0 +1,9 @@
+# Global git hooks, included from ~/.gitconfig (include.path). Config-based hooks
+# (Git 2.54+) run in addition to each repo's own hooks; core.hooksPath would replace them.
+
+# Scan staged changes for secrets before each commit. Skip one line with a
+# "gitleaks:allow" comment, one commit with --no-verify, or one repo with:
+#   git config hook.gitleaks.enabled false
+[hook "gitleaks"]
+	command = gitleaks git --pre-commit --staged --redact --no-banner -v
+	event = pre-commit

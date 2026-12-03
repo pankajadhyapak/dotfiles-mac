@@ -32,6 +32,8 @@ alias glog="git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset
 alias gdel="git branch -D"
 alias branchclean="git branch | grep -vE '^\*|^ +(main|master)$' | xargs git branch -D"
 alias gcm='git checkout master && git pull'
+alias gl="gcloud auth login"
+alias gt="(set -o pipefail; gcloud auth print-identity-token | tr -d '\\n' | pbcopy) && echo 'Identity token copied'"
 alias l="lazydocker"
 alias phps="php -S localhost:8811 -t ."
 

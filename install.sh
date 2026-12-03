@@ -34,6 +34,9 @@ grep -v '^npm "cloudsql-read"$' Brewfile |
 #gitconfig
 # copied, not linked: tools (gh, git config --global) write machine-specific settings into it
 ln -sf "$DOTFILES/git/gitignore" "$HOME/.gitignore"
+# global hooks (gitleaks), included from gitconfig
+mkdir -p "$XDG_CONFIG_HOME/git"
+ln -sf "$DOTFILES/git/hooks.gitconfig" "$XDG_CONFIG_HOME/git/hooks.gitconfig"
 [ -f "$HOME/.gitconfig" ] || cp "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
 
 #ghostty

@@ -41,6 +41,7 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `rgitlight/settings.json` | `~/.config/rgitlight/settings.json` |
 | `colima/colima.yaml` | `~/.config/colima/default/colima.yaml` |
 | `git/gitignore` | `~/.gitignore` |
+| `git/hooks.gitconfig` | `~/.config/git/hooks.gitconfig` (gitleaks pre-commit hook) |
 | `git/gitconfig` | copied to `~/.gitconfig` only if it doesn't exist |
 | `vscode.json` | VS Code `settings.json` |
 

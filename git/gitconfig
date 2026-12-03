@@ -8,3 +8,5 @@
 	email = 3089329+pankajadhyapak@users.noreply.github.com
 [core]
 	excludesfile = ~/.gitignore
+[include]
+	path = ~/.config/git/hooks.gitconfig
