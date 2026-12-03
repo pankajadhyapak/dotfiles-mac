@@ -121,6 +121,10 @@ app-id = 'com.apple.finder'
 floating = true
 
 [[rules]]
+app-id = 'dev.strata.app'   # Strata
+floating = true
+
+[[rules]]
 app-id = 'com.apple.systempreferences'
 floating = true
 
