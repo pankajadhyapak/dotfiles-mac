@@ -45,3 +45,17 @@ alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'
 # Lock the screen
 alias afk="pmset displaysleepnow"
 
+# Homebrew rsync only for commands typed here. In PATH it shadowed
+# /usr/bin/rsync and broke Xcode's IPA export ("exportArchive Copy failed").
+alias rsync="/opt/homebrew/bin/rsync"
+
+# Refresh the Brewfile. Go tools come from dev.sh.
+alias brewdump='brew bundle dump -f --no-go --file="$DOTFILES/Brewfile"'
+
+#Claude Code
+# All three skip every permission prompt (--dangerously-skip-permissions).
+# Run plain `claude` for a session that asks before it acts.
+alias cl="claude --dangerously-skip-permissions"
+alias cc="claude --dangerously-skip-permissions --continue" # hides the C compiler in this shell; use `command cc` for it
+alias cr="claude --dangerously-skip-permissions --resume"
+alias audiofix="sudo killall coreaudiod"
