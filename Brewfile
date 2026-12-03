@@ -10,8 +10,6 @@ tap "stripe/stripe-cli", trusted: true
 tap "teamookla/speedtest", trusted: true
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
-# Codec library for encoding and decoding AV1 video streams
-brew "aom"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
 # Official Amazon AWS command-line interface
@@ -30,8 +28,6 @@ brew "ruby"
 brew "cocoapods"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
-# TIFF library and utilities
-brew "libtiff"
 # Postgres C API library
 brew "libpq", link: true
 # Dependency Manager for PHP
@@ -76,16 +72,12 @@ brew "gopls"
 brew "gpac"
 # GNU grep, egrep and fgrep
 brew "grep"
-# OpenType text shaping engine
-brew "harfbuzz"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
 # User-friendly cURL replacement (command-line HTTP client)
 brew "httpie"
 # Tool for managing apps on iOS devices
 brew "ideviceinstaller"
-# ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
-brew "libheif"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Dex to Java decompiler
@@ -102,8 +94,6 @@ brew "lazygit"
 brew "lf"
 # C and C++ client library to the memcached server
 brew "libmemcached"
-# Text-based UI library
-brew "ncurses"
 # Additional guest agents for Lima
 brew "lima-additional-guestagents"
 # Clone of ls with colorful output, file type icons, and more
@@ -192,6 +182,8 @@ brew "stripe/stripe-cli/stripe", trusted: true
 brew "teamookla/speedtest/speedtest", trusted: true
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace"
+# Password manager that keeps all passwords secure behind one password
+cask "1password"
 # Transfer files from and to an Android smartphone
 cask "android-file-transfer"
 # Android SDK component
@@ -200,8 +192,12 @@ cask "android-platform-tools"
 cask "android-studio"
 # Application uninstaller
 cask "appcleaner"
+# Tool to flash OS images to SD cards & USB drives
+cask "balenaetcher"
 # Web browser focusing on privacy
 cask "brave-browser"
+# Anthropic's official Claude AI desktop app
+cask "claude"
 # Server and cloud storage browser
 cask "cyberduck"
 # Data recovery software
@@ -210,8 +206,6 @@ cask "disk-drill"
 cask "dropbox"
 # UI toolkit for building applications for mobile, web and desktop
 cask "flutter"
-# Monospaced Cascadia typeface with unjoined programming operators
-cask "font-cascadia-mono"
 # Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
 # Hack patched with Nerd Fonts developer icons
@@ -236,6 +230,8 @@ cask "google-drive"
 cask "handy"
 # Homebrew's official GUI
 cask "homebrew-app"
+# HTTP(S) debugging proxy, analyzer, and client
+cask "http-toolkit"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
 # JetBrains tools manager
@@ -248,8 +244,12 @@ cask "obsidian"
 cask "phpstorm"
 # Collaboration platform for API development
 cask "postman"
+# System activity monitor for CPU, memory, GPU, disk and network
+cask "pulse"
 # Quick Look generator for Markdown files
 cask "qlmarkdown"
+# All-in-one bookmark manager
+cask "raindropio"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
 # Displays all open files and sockets in use by all running processes
@@ -260,8 +260,12 @@ cask "cristipufu/tap/strata", trusted: true
 cask "swiftformat-for-xcode"
 # Minimal GUI for AI code agents
 cask "t3-code@nightly"
+# Native GUI tool for relational databases
+cask "tableplus"
 # Native database client for many database types
 cask "tablepro"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
 # Unpacks archive files
 cask "the-unarchiver"
 # Application launcher and productivity tool
@@ -281,6 +285,7 @@ cask "zoom"
 mas "Amphetamine", id: 937984704
 mas "Apple Configurator", id: 1037126344
 mas "AusweisApp", id: 948660805
+mas "Hot Player", id: 6695762404
 mas "HP Smart", id: 1474276998
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
