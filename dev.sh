@@ -16,3 +16,4 @@ gobrew use latest
 go install mvdan.cc/gofumpt@latest
 go install golang.org/x/tools/cmd/goimports@latest
 go install github.com/segmentio/golines@latest
+go install github.com/go-gremlins/gremlins/cmd/gremlins@latest
