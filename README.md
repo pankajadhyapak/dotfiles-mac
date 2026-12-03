@@ -1,7 +1,5 @@
 # macOS dotfiles
 
-![Preview](preview.jpg)
-
 ### Using
 
 - [AeroSpace](https://github.com/nikitabobko/AeroSpace) — tiling window manager
