@@ -220,8 +220,6 @@ cask "font-maple-mono-nf"
 cask "ghostty"
 # Desktop client for GitHub repositories
 cask "github"
-# Go (golang) IDE
-cask "goland"
 # Web browser
 cask "google-chrome"
 # Client for the Google Drive storage service
@@ -234,14 +232,10 @@ cask "homebrew-app"
 cask "http-toolkit"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
-# JetBrains tools manager
-cask "jetbrains-toolbox"
 # Keyboard customiser
 cask "karabiner-elements"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
-# PHP IDE by JetBrains
-cask "phpstorm"
 # Collaboration platform for API development
 cask "postman"
 # System activity monitor for CPU, memory, GPU, disk and network
@@ -276,8 +270,6 @@ cask "ungoogled-chromium"
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
-# JavaScript IDE
-cask "webstorm"
 # Native WhatsApp client
 cask "crmne/tap/zapfast", trusted: true
 # Video communication and virtual meeting platform
