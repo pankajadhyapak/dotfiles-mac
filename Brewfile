@@ -185,7 +185,7 @@ brew "anomalyco/tap/opencode-v2", link: false, trusted: true
 # The best way of working with Protocol Buffers.
 brew "bufbuild/buf/buf", trusted: true
 # Custom macOS statusbar with shell plugin, interaction and graph support
-brew "felixkratz/formulae/sketchybar", trusted: true
+brew "felixkratz/formulae/sketchybar", args: ["HEAD"], trusted: true
 # Stripe CLI utility
 brew "stripe/stripe-cli/stripe", trusted: true
 # Ookla Speedtest
@@ -210,11 +210,17 @@ cask "disk-drill"
 cask "dropbox"
 # UI toolkit for building applications for mobile, web and desktop
 cask "flutter"
+# Monospaced Cascadia typeface with unjoined programming operators
 cask "font-cascadia-mono"
+# Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Geometric coding typeface based on Iosevka
 cask "font-ioskeley-mono"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
