@@ -2,7 +2,7 @@
 
 echo "Setting up your Mac..."
 
-# Relative paths below (Brewfile, wallpaper.png, .macos) resolve from the repo root
+# Relative paths below (Brewfile, wallpaper.jpg, .macos) resolve from the repo root
 cd "${0:A:h}"
 
 source "zsh/.zshenv"
@@ -94,8 +94,8 @@ ln -s "$DOTFILES/colima/colima.yaml" "$XDG_CONFIG_HOME/colima/default/colima.yam
 touch ${HOME}/.hushlogin
 
 # Copy and set wallpaper
-cp wallpaper.png ~/Pictures
-wallpaper set ~/Pictures/wallpaper.png
+cp wallpaper.jpg ~/Pictures
+wallpaper set ~/Pictures/wallpaper.jpg
 
 # Set macOS preferences
 source .macos
