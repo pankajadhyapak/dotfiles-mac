@@ -232,8 +232,6 @@ cask "homebrew-app"
 cask "http-toolkit"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
-# Keyboard customiser
-cask "karabiner-elements"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
