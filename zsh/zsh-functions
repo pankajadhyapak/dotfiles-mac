@@ -134,3 +134,17 @@ function b2m() {
   git switch "$main" || return 1
   git pull --ff-only origin "$main"
 }
+
+# open - folders go to Strata (file manager) instead of Finder; anything else
+# (files, URLs, flags like -a) goes to macOS open. `command open` reaches the original.
+function open(){
+  local arg
+  if (( $# )) && (( $+commands[strata] )); then
+    for arg in "$@"; do
+      [[ -d $arg ]] || { command open "$@"; return }
+    done
+    strata "$@"
+  else
+    command open "$@"
+  fi
+}

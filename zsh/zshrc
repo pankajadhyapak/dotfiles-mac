@@ -14,6 +14,8 @@ zstyle ':completion:*' menu select
 zmodload zsh/complist
 compinit
 _comp_options+=(globdots)		# Include hidden files.
+# gcloud completion (Homebrew cask); its site-functions copy has no #compdef, so compinit skips it
+[ -f /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc ] && source /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc
 
 # Colors
 autoload -Uz colors && colors
@@ -75,6 +77,8 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 
 #PATHS
 typeset -U path # drop duplicate entries
+# /etc/zprofile's path_helper moves /usr/bin ahead of Homebrew; put Homebrew back in front
+path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 export PATH="$HOME/go/bin:$HOME/.local/bin:$HOME/.local/bin/scripts:$HOME/.local/bin/scripts/statusbar:$PATH"
 export PATH="$XDG_CONFIG_HOME/composer/vendor/bin:$PATH"
 export PATH="$HOME/.pub-cache/bin:$PATH"
@@ -83,6 +87,7 @@ export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 # export PATH="/opt/homebrew/opt/openjdk@11/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="$PATH:/opt/homebrew/share/google-cloud-sdk/bin"   # gcloud components (gke-gcloud-auth-plugin, …)
 export PATH="/opt/homebrew/opt/node@24/bin:$PATH"
 export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
 export PATH="/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH"
@@ -95,8 +100,10 @@ export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
 # uv
 [ -f "$XDG_CONFIG_HOME/local/bin/env" ] && . "$XDG_CONFIG_HOME/local/bin/env"
 
-#docker (colima)
-export DOCKER_HOST="unix://${XDG_CONFIG_HOME:-$HOME/.config}/colima/default/docker.sock"
+#docker (kiri). DOCKER_HOST and not only the docker context: Testcontainers, IDEs and SDKs don't read contexts.
+# Back to Colima: unix://${XDG_CONFIG_HOME:-$HOME/.config}/colima/default/docker.sock (and `colima start`)
+export DOCKER_HOST="unix://$HOME/.kiri/run/docker.sock"
+# the socket path containers mount (Testcontainers' Ryuk); Kiri serves it inside the VM
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 
 eval "$(atuin init zsh --disable-up-arrow --disable-ctrl-r)"
@@ -105,3 +112,6 @@ eval "$(atuin init zsh --disable-up-arrow --disable-ctrl-r)"
 [ -f "$ZDOTDIR/local.zsh" ] && source "$ZDOTDIR/local.zsh"
 [ -f "$ZDOTDIR/secrets.zsh" ] && source "$ZDOTDIR/secrets.zsh"
 
+
+# rustup (Homebrew, keg-only)
+export PATH="/opt/homebrew/opt/rustup/bin:$PATH"

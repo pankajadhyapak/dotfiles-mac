@@ -42,10 +42,11 @@ brew "diffutils"
 brew "docker"
 # Isolated development environments using Docker
 brew "docker-compose"
+# Docker CLI plugin for extended build capabilities with BuildKit
+brew "docker-buildx"
 # Platform keystore credential helper for Docker
 brew "docker-credential-helper"
 # Program that can automate interactive applications
-brew "expect"
 # Efficient Duplicate File Finder
 brew "fclones"
 # Simple, fast and user-friendly alternative to find
@@ -108,6 +109,8 @@ brew "mole"
 brew "mysql-client"
 # Incremental parsing library
 brew "tree-sitter"
+# Parser generator tool (nvim-treesitter builds parsers with it)
+brew "tree-sitter-cli"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
@@ -216,6 +219,8 @@ cask "font-ioskeley-mono"
 cask "font-jetbrains-mono-nerd-font"
 # Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
+# Set of tools to manage resources and applications hosted on Google Cloud
+cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Desktop client for GitHub repositories
@@ -264,6 +269,8 @@ cask "the-unarchiver"
 cask "tinycast"
 # Open-source code editor
 cask "visual-studio-code"
+# High-performance, multiplayer code editor
+cask "zed"
 # Multimedia player
 cask "vlc"
 # Native WhatsApp client

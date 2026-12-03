@@ -1,0 +1,101 @@
+// Zed settings, ported from vscode.json. Linked to ~/.config/zed/settings.json by install.sh.
+// Defaults: Zed > Open Default Settings (cmd-k cmd-, opens this file).
+{
+  "base_keymap": "SublimeText",
+  "disable_ai": true,
+
+  // Theme and icons (extensions below)
+  "theme": "One Dark Pro",
+  "icon_theme": "Catppuccin Mocha",
+  // Zed's One Dark Pro is the base variant (#23272e); these colors make it VS Code's
+  // "One Dark Pro Night Flat": one flat #16191d background, the active tab a shade lighter.
+  "theme_overrides": {
+    "One Dark Pro": {
+      "background": "#16191d",
+      "surface.background": "#16191d",
+      "panel.background": "#16191d",
+      "editor.background": "#16191d",
+      "editor.gutter.background": "#16191d",
+      "terminal.background": "#16191d",
+      "toolbar.background": "#16191d",
+      "scrollbar.track.background": "#16191d",
+      "title_bar.background": "#16191d",
+      "title_bar.inactive_background": "#16191d",
+      "status_bar.background": "#16191d",
+      "tab_bar.background": "#16191d",
+      "tab.inactive_background": "#16191d",
+      "tab.active_background": "#23272e",
+      "elevated_surface.background": "#1e2227",
+      "editor.line_number": "#667187",
+      "border": "#181a1f",
+      "border.variant": "#181a1f"
+    }
+  },
+
+  // Editor
+  "buffer_font_family": "Ioskeley Mono",
+  "buffer_font_fallbacks": [
+    "Maple Mono NF",
+    "JetBrainsMono Nerd Font",
+    "Cascadia Mono NF",
+    "Hack Nerd Font",
+    "FiraCode Nerd Font"
+  ],
+  "buffer_font_size": 15,
+  "buffer_line_height": { "custom": 1.9 },
+  "show_whitespaces": "none",
+  "minimap": { "show": "never" },
+  "toolbar": { "breadcrumbs": false },
+
+  // Files
+  "autosave": "on_focus_change",
+  "ensure_final_newline_on_save": true,
+  "remove_trailing_whitespace_on_save": true,
+
+  // Panels on the left as in VS Code (Zed docks them on the right by default)
+  "project_panel": {
+    "dock": "left",
+    "indent_size": 26,
+    "indent_guides": { "show": "always" }
+  },
+  "outline_panel": { "dock": "left" },
+  "git_panel": { "dock": "left" },
+
+  // The extensions to install on first start (VS Code extensions that have a Zed port).
+  // Built into Zed, so not listed: ESLint, Prettier, EditorConfig, Tailwind, Go, JS/TS, JSON, remote SSH, git.
+  "auto_install_extensions": {
+    "one-dark-pro": true,
+    "catppuccin-icons": true,
+    "html": true,
+    "dart": true,
+    "flutter-snippets": true,
+    "php": true,
+    "laravel-official": true,
+    "blade": true,
+    "vue": true,
+    "terraform": true,
+    "proto": true,
+    "toml": true,
+    "graphql": true,
+    "kotlin": true,
+    "swift": true,
+    "rainbow-csv": true,
+    "codebook": true
+  },
+
+  // Format on save is off by default, as in VS Code; these languages turn it on.
+  "languages": {
+    "Dart": {
+      "format_on_save": "on",
+      "wrap_guides": [80],
+      "code_actions_on_format": { "source.fixAll": true }
+    },
+    "JavaScript": {
+      "format_on_save": "on",
+      "formatter": "language_server",
+      "code_actions_on_format": { "source.organizeImports": true }
+    },
+    "Vue.js": { "format_on_save": "on" },
+    "HTML": { "format_on_save": "on" }
+  }
+}

@@ -61,7 +61,6 @@
     "*.html": "default",
   },
   "workbench.editor.empty.hint": "hidden",
-  "javascript.updateImportsOnFileMove.enabled": "always",
   "dart.debugExternalPackageLibraries": true,
   "dart.debugSdkLibraries": true,
   "workbench.secondarySideBar.defaultVisibility": "hidden",

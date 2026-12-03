@@ -1,8 +1,10 @@
 alias shrug="echo '¯\_(ツ)_/¯' | pbcopy"
 # alias s="newScratchpad"
 alias composer="php -d memory_limit=-1 /opt/homebrew/bin/composer"
-alias c="/opt/homebrew/bin/code"
-alias ez="nvim $ZDOTDIR/.zshrc"
+alias c="/opt/homebrew/bin/zed"
+alias e="/opt/homebrew/bin/zed"
+alias v="/opt/homebrew/bin/code"   # VS Code (`code` is cd ~/code)
+alias ez='(cd "$ZDOTDIR" && nvim .zshrc)'   # nvim in ~/.config/zsh, .zshrc open; the shell stays where it is
 alias sz="exec zsh"
 alias art="php artisan"
 alias code="cd ~/code"

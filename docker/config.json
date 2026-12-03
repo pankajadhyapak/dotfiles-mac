@@ -1,0 +1,10 @@
+{
+  "aliases": {
+    "builder": "buildx"
+  },
+  "cliPluginsExtraDirs": [
+    "/opt/homebrew/lib/docker/cli-plugins",
+    "/Applications/Kiri.app/Contents/Resources/bin/cli-plugins"
+  ],
+  "currentContext": "kiri"
+}

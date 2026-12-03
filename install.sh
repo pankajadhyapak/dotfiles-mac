@@ -39,9 +39,22 @@ mkdir -p "$XDG_CONFIG_HOME/git"
 ln -sf "$DOTFILES/git/hooks.gitconfig" "$XDG_CONFIG_HOME/git/hooks.gitconfig"
 [ -f "$HOME/.gitconfig" ] || cp "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
 
+#docker
+# copied, not linked: docker login and docker context use write machine-specific settings into it
+mkdir -p "$HOME/.docker"
+[ -f "$HOME/.docker/config.json" ] || cp "$DOTFILES/docker/config.json" "$HOME/.docker/config.json"
+
 #ghostty
 rm -rf "$XDG_CONFIG_HOME/ghostty"
 ln -s "$DOTFILES/ghostty" "$XDG_CONFIG_HOME"
+
+#nvim (minimal init.lua; Telescope installs on first start)
+rm -rf "$XDG_CONFIG_HOME/nvim"
+ln -s "$DOTFILES/nvim" "$XDG_CONFIG_HOME"
+
+#zed (only settings.json; Zed keeps its other state in ~/.config/zed too)
+mkdir -p "$XDG_CONFIG_HOME/zed"
+ln -sf "$DOTFILES/zed/settings.json" "$XDG_CONFIG_HOME/zed/settings.json"
 
 #Vscode
 rm -rf "$HOME/Library/Application Support/Code/User/settings.json"
@@ -57,6 +70,8 @@ ln -sf "$DOTFILES/zsh/zsh-prompt" "$XDG_CONFIG_HOME/zsh/zsh-prompt"
 # machine-specific settings and secrets live here, never in the repo
 touch "$XDG_CONFIG_HOME/zsh/local.zsh" && chmod 600 "$XDG_CONFIG_HOME/zsh/local.zsh"
 touch "$XDG_CONFIG_HOME/zsh/secrets.zsh" && chmod 600 "$XDG_CONFIG_HOME/zsh/secrets.zsh"
+# hide plugin clones and zsh state from fd/ripgrep (Telescope in `ez`)
+printf '%s\n' plugins/ .zsh_sessions/ .zsh_history '.zcompdump*' > "$XDG_CONFIG_HOME/zsh/.ignore"
 
 #Atuin
 mkdir -p "$XDG_CONFIG_HOME/atuin"
@@ -69,6 +84,12 @@ ln -sf "$DOTFILES/tagwm/tagwm.toml" "$XDG_CONFIG_HOME/tagwm/tagwm.toml"
 #tinycast
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"
+
+#strata (file manager; the cask doesn't link its CLI, which `open <folder>` in zsh-functions uses)
+if [ -x "/Applications/Strata.app/Contents/Helpers/strata" ]; then
+  sudo mkdir -p /usr/local/bin
+  sudo ln -sf "/Applications/Strata.app/Contents/Helpers/strata" /usr/local/bin/strata
+fi
 
 #rgitlight (repositories.json and state.json stay local)
 mkdir -p "$XDG_CONFIG_HOME/rgitlight"

@@ -84,8 +84,13 @@ tags = [2]
 
 [[rules]]
 app-id = 'com.microsoft.VSCode'
-tab-group = 'coding'
 tags = [3]
+tab-group = 'coding'
+
+[[rules]]
+app-id = 'dev.zed.Zed'   # Zed
+tags = [3]
+tab-group = 'coding'
 
 [[rules]]
 app-id = 'com.jetbrains.goland'
@@ -100,13 +105,33 @@ app-id = 'com.google.android.studio'
 tags = [4]
 
 [[rules]]
-app-id = 'com.tinyapp.TablePlus'
-tags = [5]
-
-[[rules]]
 app-id = 'com.anthropic.claudefordesktop'
 tags = [4]
 tab-group = 'ai'
+
+[[rules]]
+app-id = 'com.t3tools.t3code'   # T3 Code (Beta)
+tags = [4]
+tab-group = 'ai'
+
+[[rules]]
+app-id = 'com.tinyapp.TablePlus'
+tags = [5]
+tab-group = 'tools'
+
+[[rules]]
+app-id = 'com.postmanlabs.mac'   # Postman
+tags = [5]
+tab-group = 'tools'
+
+[[rules]]
+app-id = 'com.TablePro'   # TablePro
+tags = [5]
+tab-group = 'tools'
+
+[[rules]]
+app-id = 'md.obsidian'   # Obsidian
+tags = [6]
 
 [[rules]]
 app-id = 'com.tinyspeck.slackmacgap'
@@ -116,6 +141,15 @@ tags = [7]
 app-id = 'com.github.GitHubClient'
 tags = [8]
 
+[[rules]]
+app-id = 'dev.rgitlight.app'   # rgitlight
+tags = [8]
+
+[[rules]]
+app-id = 'com.voprex.gotemail'   # GotEmail
+tags = [9]
+
+# Floating
 [[rules]]
 app-id = 'com.apple.finder'
 floating = true
@@ -135,41 +169,3 @@ floating = true
 [[rules]]
 app-id = 'com.apple.ActivityMonitor'
 floating = true
-
-[[rules]]
-app-id = 'com.postmanlabs.mac'   # Postman
-tags = [5]
-
-[[rules]]
-app-id = 'com.TablePro'   # TablePro
-tags = [5]
-
-[[rules]]
-app-id = 'com.t3tools.t3code'   # T3 Code (Beta)
-tags = [4]
-tab-group = 'ai'
-
-[[rules]]
-app-id = 'com.blitzreels.BlitzClean'   # BlitzClean
-tab-group = 'test'
-
-[[rules]]
-app-id = 'com.voprex.gotemail'   # GotEmail
-tags = [9]
-
-[[rules]]
-app-id = 'dev.zed.Zed'   # Zed
-tags = [3]
-
-[[rules]]
-app-id = 'dev.usemono.gpui'   # Monocode Native
-tab-group = 'ai'
-tags = [4]
-
-[[rules]]
-app-id = 'dev.pankaj.GitLight'   # GitLight
-tags = [8]
-
-[[rules]]
-app-id = 'dev.rgitlight.app'   # rgitlight
-tags = [8]

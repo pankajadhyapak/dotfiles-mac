@@ -5,5 +5,6 @@
 # "gitleaks:allow" comment, one commit with --no-verify, or one repo with:
 #   git config hook.gitleaks.enabled false
 [hook "gitleaks"]
-	command = gitleaks git --pre-commit --staged --redact --no-banner -v
+	# Homebrew's bin on PATH for GUI apps (Obsidian, Git GUIs) that start without the shell's PATH.
+	command = PATH=\"/opt/homebrew/bin:$PATH\" gitleaks git --pre-commit --staged --redact --no-banner -v
 	event = pre-commit
