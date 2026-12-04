@@ -1,9 +1,11 @@
 # For dotfiles
 export XDG_CONFIG_HOME="$HOME/.config"
 # For user specific data
-export XDG_DATA_HOME="$XDG_CONFIG_HOME/local/share"
+export XDG_DATA_HOME="$HOME/.local/share"
 # For user cached files
-export XDG_CACHE_HOME="$XDG_CONFIG_HOME/cache"
+export XDG_CACHE_HOME="$HOME/.cache"
+# For user state (history, logs)
+export XDG_STATE_HOME="$HOME/.local/state"
 # ZSH ROOT DIR
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 
