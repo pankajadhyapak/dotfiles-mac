@@ -1,6 +1,7 @@
 // Zed settings, ported from vscode.json. Linked to ~/.config/zed/settings.json by install.sh.
 // Defaults: Zed > Open Default Settings (cmd-k cmd-, opens this file).
 {
+  "cli_default_open_behavior": "new_window",
   "base_keymap": "SublimeText",
   "disable_ai": true,
 
