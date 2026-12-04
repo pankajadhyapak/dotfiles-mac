@@ -74,6 +74,7 @@ export _ZO_DATA_DIR="$HOME/.zoxide"
 eval "$(zoxide init zsh)"
 
 export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$ANDROID_HOME/platform-tools:$PATH" # adb from the SDK (Android Studio), not Homebrew
 
 #PATHS
 typeset -U path # drop duplicate entries

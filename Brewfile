@@ -189,8 +189,6 @@ cask "nikitabobko/tap/aerospace"
 cask "1password"
 # Transfer files from and to an Android smartphone
 cask "android-file-transfer"
-# Android SDK component
-cask "android-platform-tools"
 # Tools for building Android applications
 cask "android-studio"
 # Application uninstaller
