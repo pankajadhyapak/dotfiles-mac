@@ -169,3 +169,11 @@ floating = true
 [[rules]]
 app-id = 'com.apple.ActivityMonitor'
 floating = true
+
+[[rules]]
+app-id = 'com.apple.Passwords'   # Passwords
+floating = true
+
+[[rules]]
+app-id = 'com.apple.keychainaccess'   # Keychain Access
+floating = true
