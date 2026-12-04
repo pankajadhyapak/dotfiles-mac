@@ -9,10 +9,11 @@ zle_highlight=('paste:none')
 unsetopt BEEP
 
 # Basic auto/tab complete:
+mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh" # history and completion cache
 autoload -U compinit
 zstyle ':completion:*' menu select
 zmodload zsh/complist
-compinit
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 _comp_options+=(globdots)		# Include hidden files.
 # gcloud completion (Homebrew cask); its site-functions copy has no #compdef, so compinit skips it
 [ -f /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc ] && source /opt/homebrew/share/google-cloud-sdk/completion.zsh.inc
@@ -22,7 +23,7 @@ autoload -Uz colors && colors
 
 # HISTORY
 # set here, not in .zshenv: macOS /etc/zshrc resets HISTFILE after .zshenv runs
-HISTFILE="$ZDOTDIR/.zsh_history"
+HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=1000000000
 SAVEHIST=1000000000
 
@@ -70,7 +71,6 @@ bindkey '^[[A' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 
 #zoxide
-export _ZO_DATA_DIR="$HOME/.zoxide"
 eval "$(zoxide init zsh)"
 
 export ANDROID_HOME="$HOME/Library/Android/sdk"
@@ -98,12 +98,11 @@ export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
 export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
 
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-# uv
-[ -f "$XDG_CONFIG_HOME/local/bin/env" ] && . "$XDG_CONFIG_HOME/local/bin/env"
 
 #docker (kiri). DOCKER_HOST and not only the docker context: Testcontainers, IDEs and SDKs don't read contexts.
 # Back to Colima: unix://${XDG_CONFIG_HOME:-$HOME/.config}/colima/default/docker.sock (and `colima start`)
 export DOCKER_HOST="unix://$HOME/.kiri/run/docker.sock"
+export PATH="$PATH:$HOME/.kiri/bin" # kiri CLI; Kiri writes this to ~/.zshrc, which ZDOTDIR skips
 # the socket path containers mount (Testcontainers' Ryuk); Kiri serves it inside the VM
 export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 

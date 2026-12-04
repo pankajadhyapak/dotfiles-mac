@@ -70,8 +70,8 @@ ln -sf "$DOTFILES/zsh/zsh-prompt" "$XDG_CONFIG_HOME/zsh/zsh-prompt"
 # machine-specific settings and secrets live here, never in the repo
 touch "$XDG_CONFIG_HOME/zsh/local.zsh" && chmod 600 "$XDG_CONFIG_HOME/zsh/local.zsh"
 touch "$XDG_CONFIG_HOME/zsh/secrets.zsh" && chmod 600 "$XDG_CONFIG_HOME/zsh/secrets.zsh"
-# hide plugin clones and zsh state from fd/ripgrep (Telescope in `ez`)
-printf '%s\n' plugins/ .zsh_sessions/ .zsh_history '.zcompdump*' > "$XDG_CONFIG_HOME/zsh/.ignore"
+# hide Apple Terminal session state from fd/ripgrep (Telescope in `ez`)
+printf '%s\n' .zsh_sessions/ > "$XDG_CONFIG_HOME/zsh/.ignore"
 
 #Atuin
 mkdir -p "$XDG_CONFIG_HOME/atuin"
