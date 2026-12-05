@@ -4,8 +4,9 @@ tap "bufbuild/buf", trusted: true
 tap "cristipufu/tap"
 tap "crmne/tap"
 tap "felixkratz/formulae", trusted: true
+tap "libracoder/kiri"
+tap "local/pins"
 tap "nikitabobko/tap", trusted: true
-tap "simion/tap"
 tap "stripe/stripe-cli", trusted: true
 tap "teamookla/speedtest", trusted: true
 # Static checker for GitHub Actions workflow files
@@ -40,13 +41,12 @@ brew "coreutils"
 brew "diffutils"
 # Pack, ship and run any application as a lightweight container
 brew "docker"
-# Isolated development environments using Docker
-brew "docker-compose"
 # Docker CLI plugin for extended build capabilities with BuildKit
 brew "docker-buildx"
+# Isolated development environments using Docker
+brew "docker-compose"
 # Platform keystore credential helper for Docker
 brew "docker-credential-helper"
-# Program that can automate interactive applications
 # Efficient Duplicate File Finder
 brew "fclones"
 # Simple, fast and user-friendly alternative to find
@@ -109,10 +109,10 @@ brew "mole"
 brew "mysql-client"
 # Incremental parsing library
 brew "tree-sitter"
-# Parser generator tool (nvim-treesitter builds parsers with it)
-brew "tree-sitter-cli"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node@24"
 # Search tool like grep and The Silver Searcher
@@ -123,6 +123,8 @@ brew "opencode"
 brew "openjdk@17"
 # General-purpose scripting language
 brew "php@8.2"
+# AI agent toolkit
+brew "pi-coding-agent"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # PDF rendering library (based on the xpdf-3.0 code base)
@@ -137,6 +139,8 @@ brew "rclone"
 brew "redis"
 # Utility that provides fast incremental file transfer
 brew "rsync"
+# Rust toolchain installer
+brew "rustup"
 # Command-line tool for the Amazon S3 service
 brew "s3cmd"
 # Editor of encrypted files
@@ -153,6 +157,10 @@ brew "tmux"
 brew "trash", link: true
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
 # Manage the desktop wallpaper
 brew "wallpaper"
 # Internet file retriever
@@ -173,8 +181,6 @@ brew "yt-dlp"
 brew "zig"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# OpenCode V2 - the AI coding agent for the terminal
-brew "anomalyco/tap/opencode-v2", link: false, trusted: true
 # The best way of working with Protocol Buffers.
 brew "bufbuild/buf/buf", trusted: true
 # Custom macOS statusbar with shell plugin, interaction and graph support
@@ -183,8 +189,6 @@ brew "felixkratz/formulae/sketchybar", args: ["HEAD"], trusted: true
 brew "stripe/stripe-cli/stripe", trusted: true
 # Ookla Speedtest
 brew "teamookla/speedtest/speedtest", trusted: true
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Transfer files from and to an Android smartphone
@@ -195,18 +199,12 @@ cask "android-studio"
 cask "appcleaner"
 # Tool to flash OS images to SD cards & USB drives
 cask "balenaetcher"
-# Web browser focusing on privacy
-cask "brave-browser"
-# Anthropic's official Claude AI desktop app
-cask "claude"
-# Server and cloud storage browser
-cask "cyberduck"
-# Data recovery software
-cask "disk-drill"
+# Terminal-based AI coding assistant
+cask "claude-code"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
 # UI toolkit for building applications for mobile, web and desktop
-cask "flutter"
+cask "local/pins/flutter", trusted: true
 # Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
 # Hack patched with Nerd Fonts developer icons
@@ -229,12 +227,16 @@ cask "google-chrome"
 cask "google-drive"
 # Speech to text application
 cask "handy"
+# Desktop app for terminals and coding agents
+cask "herdr-app"
 # Homebrew's official GUI
 cask "homebrew-app"
 # HTTP(S) debugging proxy, analyzer, and client
 cask "http-toolkit"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
+# Container runtime compatible with the Docker CLI, Compose and buildx
+cask "libracoder/kiri/kiri", trusted: true
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
@@ -255,8 +257,6 @@ cask "cristipufu/tap/strata", trusted: true
 cask "swiftformat-for-xcode"
 # Minimal GUI for AI code agents
 cask "t3-code@nightly"
-# Native GUI tool for relational databases
-cask "tableplus"
 # Native database client for many database types
 cask "tablepro"
 # Mesh VPN based on WireGuard
@@ -267,25 +267,22 @@ cask "the-unarchiver"
 cask "tinycast"
 # Open-source code editor
 cask "visual-studio-code"
-# High-performance, multiplayer code editor
-cask "zed"
 # Multimedia player
 cask "vlc"
 # Native WhatsApp client
 cask "crmne/tap/zapfast", trusted: true
+# Multiplayer code editor
+cask "zed"
 # Video communication and virtual meeting platform
 cask "zoom"
 mas "Amphetamine", id: 937984704
 mas "Apple Configurator", id: 1037126344
 mas "AusweisApp", id: 948660805
 mas "Hot Player", id: 6695762404
-mas "HP Smart", id: 1474276998
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
+mas "HP", id: 1474276998
 mas "S3", id: 6447647340
 mas "Slack", id: 803453959
 mas "SmartDNSProxy", id: 1471096079
-mas "Spark", id: 1176895641
 mas "Transporter", id: 1450874784
 mas "Xcode", id: 497799835
 vscode "bradlc.vscode-tailwindcss"
@@ -327,7 +324,6 @@ npm "@google/gemini-cli"
 npm "@googleworkspace/cli"
 npm "@houtini/gemini-mcp"
 npm "@immich/cli"
-npm "cloudsql-read"
 npm "firebase-tools"
 npm "flutter-mcp"
 npm "playwright"

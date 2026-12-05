@@ -177,3 +177,7 @@ floating = true
 [[rules]]
 app-id = 'com.apple.keychainaccess'   # Keychain Access
 floating = true
+
+[[rules]]
+app-id = 'com.pankaj.StreamVault.mac'   # StreamVault
+tags = [9]
