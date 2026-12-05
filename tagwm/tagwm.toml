@@ -18,6 +18,19 @@ bar-height = 32             # SketchyBar strip; the menu bar is hidden
 mouse-modifier = 'hyper'   # Hyper (Caps Lock, hyper-key below) + drag moves, + right drag resizes
 focus-follows-mouse = false  # the window under the pointer takes focus once it stops
 
+# An empty TAGWM_WINDOW_ID means the view has no window.
+[hooks]
+tag-changed = '''
+[ -z "$TAGWM_WINDOW_ID" ] || exit 0
+case "$TAGWM_VIEW" in
+  2) open -a "Google Chrome" ;;
+  3) open -a "Zed" ;;
+  5) open -a "TablePro" ;;
+  7) open -a "Slack" ;;
+  8) open -a "rgitlight" ;;
+esac
+'''
+
 # Values are tagwm commands, the same as `tagwm <command>` from a terminal or a SketchyBar click.
 # Modifiers: alt, shift, ctrl, cmd. Tags are 1 to 9; 0 is all tags.
 [keys]
