@@ -1,0 +1,18 @@
+// Zed keymap. Linked to ~/.config/zed/keymap.json by install.sh.
+[
+  {
+    // cmd-n opens a new untitled tab from anywhere, as in VS Code. Zed's default makes a file in the
+    // project tree when the project panel has focus, and a new terminal when a terminal has focus.
+    "context": "ProjectPanel || Terminal",
+    "bindings": {
+      "cmd-n": "workspace::NewFile"
+    }
+  },
+  {
+    // cmd-, opens settings.json, not the Settings window. cmd-, in the Settings window still opens the file too.
+    "context": "!SettingsWindow",
+    "bindings": {
+      "cmd-,": "zed::OpenSettingsFile"
+    }
+  }
+]

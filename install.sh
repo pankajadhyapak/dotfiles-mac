@@ -52,9 +52,10 @@ ln -s "$DOTFILES/ghostty" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/nvim"
 ln -s "$DOTFILES/nvim" "$XDG_CONFIG_HOME"
 
-#zed (only settings.json; Zed keeps its other state in ~/.config/zed too)
+#zed (only settings.json and keymap.json; Zed keeps its other state in ~/.config/zed too)
 mkdir -p "$XDG_CONFIG_HOME/zed"
 ln -sf "$DOTFILES/zed/settings.json" "$XDG_CONFIG_HOME/zed/settings.json"
+ln -sf "$DOTFILES/zed/keymap.json" "$XDG_CONFIG_HOME/zed/keymap.json"
 
 #Vscode
 rm -rf "$HOME/Library/Application Support/Code/User/settings.json"

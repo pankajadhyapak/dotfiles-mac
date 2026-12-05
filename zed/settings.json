@@ -46,7 +46,23 @@
   "buffer_line_height": { "custom": 1.9 },
   "show_whitespaces": "none",
   "minimap": { "show": "never" },
-  "toolbar": { "breadcrumbs": false },
+  // No editor toolbar row: no breadcrumbs, search, selections or editor-controls buttons. cmd-f still opens search.
+  "toolbar": { "breadcrumbs": false, "quick_actions": false, "selections_menu": false, "agent_review": false },
+  // A title bar with only the branch name: no project, account or banner items.
+  "title_bar": {
+    "show_project_items": false,
+    "show_worktree_name": false,
+    "show_onboarding_banner": false,
+    "show_user_picture": false,
+    "show_user_menu": false,
+    "show_sign_in": false
+  },
+  "collaboration_panel": { "button": false },  // no collab button in the status bar
+  // Tab bar without the back/forward arrows and the + / split buttons.
+  "tab_bar": { "show_nav_history_buttons": false, "show_tab_bar_buttons": false },
+  // Fewer status bar buttons: project search (cmd-shift-f), debugger. Outline panel: below.
+  "search": { "button": false },
+  "debugger": { "button": false },
 
   // Files
   "autosave": "on_focus_change",
@@ -59,7 +75,7 @@
     "indent_size": 26,
     "indent_guides": { "show": "always" }
   },
-  "outline_panel": { "dock": "left" },
+  "outline_panel": { "dock": "left", "button": false },
   "git_panel": { "dock": "left" },
 
   // The extensions to install on first start (VS Code extensions that have a Zed port).
@@ -89,7 +105,9 @@
     "Dart": {
       "format_on_save": "on",
       "wrap_guides": [80],
-      "code_actions_on_format": { "source.fixAll": true }
+      "code_actions_on_format": { "source.fixAll": true },
+      "selection_highlight": false,         // VS Code editor.selectionHighlight
+      "completions": { "words": "disabled" } // VS Code editor.wordBasedSuggestions: off
     },
     "JavaScript": {
       "format_on_save": "on",
