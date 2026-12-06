@@ -86,6 +86,10 @@ ln -sf "$DOTFILES/tagwm/tagwm.toml" "$XDG_CONFIG_HOME/tagwm/tagwm.toml"
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"
 
+#herdr
+mkdir -p "$XDG_CONFIG_HOME/herdr"
+ln -sf "$DOTFILES/herdr/config.toml" "$XDG_CONFIG_HOME/herdr/config.toml"
+
 #strata (file manager; the cask doesn't link its CLI, which `open <folder>` in zsh-functions uses)
 if [ -x "/Applications/Strata.app/Contents/Helpers/strata" ]; then
   sudo mkdir -p /usr/local/bin
