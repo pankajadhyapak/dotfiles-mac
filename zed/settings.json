@@ -46,8 +46,8 @@
   "buffer_line_height": { "custom": 1.9 },
   "show_whitespaces": "none",
   "minimap": { "show": "never" },
-  // No editor toolbar row: no breadcrumbs, search, selections or editor-controls buttons. cmd-f still opens search.
-  "toolbar": { "breadcrumbs": false, "quick_actions": false, "selections_menu": false, "agent_review": false },
+  // Editor toolbar: only the quick-action buttons (search, Markdown preview). No breadcrumbs or selections menu.
+  "toolbar": { "breadcrumbs": false, "quick_actions": true, "selections_menu": false, "agent_review": false },
   // A title bar with only the branch name: no project, account or banner items.
   "title_bar": {
     "show_project_items": false,

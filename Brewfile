@@ -1,14 +1,14 @@
-tap "abue-ammar/tinycast", trusted: true
-tap "anomalyco/tap", trusted: true
-tap "bufbuild/buf", trusted: true
+tap "abue-ammar/tinycast"
+tap "anomalyco/tap"
+tap "bufbuild/buf"
 tap "cristipufu/tap"
 tap "crmne/tap"
-tap "felixkratz/formulae", trusted: true
+tap "felixkratz/formulae"
 tap "libracoder/kiri"
 tap "local/pins"
-tap "nikitabobko/tap", trusted: true
-tap "stripe/stripe-cli", trusted: true
-tap "teamookla/speedtest", trusted: true
+tap "nikitabobko/tap"
+tap "stripe/stripe-cli"
+tap "teamookla/speedtest"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
 # Improved shell history for zsh, bash, fish and nushell
@@ -181,14 +181,6 @@ brew "yt-dlp"
 brew "zig"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
-# The best way of working with Protocol Buffers.
-brew "bufbuild/buf/buf", trusted: true
-# Custom macOS statusbar with shell plugin, interaction and graph support
-brew "felixkratz/formulae/sketchybar", args: ["HEAD"], trusted: true
-# Stripe CLI utility
-brew "stripe/stripe-cli/stripe", trusted: true
-# Ookla Speedtest
-brew "teamookla/speedtest/speedtest", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Transfer files from and to an Android smartphone
@@ -203,8 +195,7 @@ cask "balenaetcher"
 cask "claude-code"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
-# UI toolkit for building applications for mobile, web and desktop
-cask "local/pins/flutter", trusted: true
+cask "local/pins/flutter"
 # Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
 # Hack patched with Nerd Fonts developer icons
@@ -235,8 +226,7 @@ cask "homebrew-app"
 cask "http-toolkit"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
-# Container runtime compatible with the Docker CLI, Compose and buildx
-cask "libracoder/kiri/kiri", trusted: true
+cask "libracoder/kiri/kiri"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
@@ -251,8 +241,7 @@ cask "raindropio"
 cask "sf-symbols"
 # Displays all open files and sockets in use by all running processes
 cask "sloth"
-# Native file manager with instant search, disk usage and dual panes
-cask "cristipufu/tap/strata", trusted: true
+cask "cristipufu/tap/strata"
 # Xcode Extension for reformatting Swift code
 cask "swiftformat-for-xcode"
 # Minimal GUI for AI code agents
@@ -269,8 +258,9 @@ cask "tinycast"
 cask "visual-studio-code"
 # Multimedia player
 cask "vlc"
-# Native WhatsApp client
-cask "crmne/tap/zapfast", trusted: true
+# Menu bar toolkit with keep-awake, system monitor and volume mixer
+cask "vorssaint"
+cask "crmne/tap/zapfast"
 # Multiplayer code editor
 cask "zed"
 # Video communication and virtual meeting platform
