@@ -20,7 +20,7 @@ function fds() {
 }
 
 function gb() {
-  git branch --sort=-committerdate | fzf --header "Checkout Recent Branch" --preview "git diff --color=always {1} | delta" --pointer="" | xargs git checkout
+  git branch --sort=-committerdate --format='%(refname:short)' | fzf --header "Checkout Recent Branch" --preview "git diff --color=always {1} | delta" --pointer="" | xargs git checkout
 }
 
 # wt - pick a git worktree of this repo with fzf and cd into it.
@@ -67,10 +67,6 @@ function weather() {
 #  Commit everything
 function gc() {
   git add -A && git commit -m "${1:-wip}"
-}
-
-function rwm(){
-  killall AeroSpace && open -a AeroSpace
 }
 
 # t - smart tmux session manager

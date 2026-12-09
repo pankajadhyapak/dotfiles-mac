@@ -92,6 +92,16 @@ ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.js
 mkdir -p "$XDG_CONFIG_HOME/herdr"
 ln -sf "$DOTFILES/herdr/config.toml" "$XDG_CONFIG_HOME/herdr/config.toml"
 
+#vorssaint: applies ~/.config/vorssaint/settings.plist at each launch; Save in its settings writes it
+rm -rf "$XDG_CONFIG_HOME/vorssaint"
+ln -s "$DOTFILES/vorssaint" "$XDG_CONFIG_HOME"
+
+#finder Quick Actions (right click > Quick Actions): Copy Path, Open in Zed, Open in VS Code.
+# copied, not linked: macOS doesn't register linked workflows reliably
+mkdir -p "$HOME/Library/Services"
+cp -R "$DOTFILES"/finder/services/*.workflow "$HOME/Library/Services/"
+/System/Library/CoreServices/pbs -update
+
 #strata (file manager; the cask doesn't link its CLI, which `open <folder>` in zsh-functions uses)
 if [ -x "/Applications/Strata.app/Contents/Helpers/strata" ]; then
   sudo mkdir -p /usr/local/bin

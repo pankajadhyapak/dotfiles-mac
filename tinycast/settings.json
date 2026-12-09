@@ -4,7 +4,7 @@
     "showInMenuBar": true,
     "automaticallyCheckForUpdates": true,
     "popToRootSeconds": 90,
-    "escapeKeyBehavior": "navigateBackOrClose",
+    "escapeKeyBehavior": "closeAndPopToRoot",
     "autoSwitchInputSource": null,
     "supportReminders": false,
     "language": "en"
@@ -12,6 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
+    "iconStyle": "system",
     "interfaceSize": "large",
     "compactMode": true,
     "compactBarCommands": [],
@@ -82,10 +83,12 @@
     "enabled": false
   },
   "ai": {
-    "enabled": true,
+    "enabled": false,
     "webSearch": false,
     "choices": true,
     "expandsReasoning": false,
+    "usageMenuBar": false,
+    "usageAlerts": true,
     "systemPrompt": "",
     "systemPromptEnabled": true,
     "retentionDays": "forever",
@@ -115,6 +118,7 @@
     "scopes": [
       "~"
     ],
+    "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": false,
@@ -131,6 +135,7 @@
   "snippets": {
     "showInLauncher": true,
     "folder": null,
+    "defaultAction": "paste",
     "commands": {}
   },
   "navigation": {
@@ -201,7 +206,8 @@
     "defaultAction": "paste",
     "disabledApps": [
       "com.apple.keychainaccess",
-      "com.apple.Passwords"
+      "com.apple.Passwords",
+      "com.1password.1password"
     ],
     "commands": {
       "clipboard-history": {

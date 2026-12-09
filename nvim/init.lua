@@ -1,10 +1,9 @@
--- Minimal Neovim config. Plugins: Telescope (+ plenary), installed by Neovim's built-in vim.pack.
+-- Minimal Neovim config. Plugins: Catppuccin, mini.statusline, Telescope (+ plenary), installed by Neovim's built-in vim.pack.
 
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
--- Theme: the terminal's own 16 colors (Ghostty's Catppuccin Mocha) instead of Neovim's palette
-vim.o.termguicolors = false
+vim.o.termguicolors = true -- 24-bit colors, which the Catppuccin theme needs
 
 -- Basics
 vim.o.number = true
@@ -50,32 +49,21 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 
 -- Plugins
 vim.pack.add {
+  { src = 'https://github.com/catppuccin/nvim', name = 'catppuccin' },
   'https://github.com/nvim-mini/mini.statusline',
   'https://github.com/nvim-lua/plenary.nvim',
   'https://github.com/nvim-telescope/telescope.nvim',
 }
+
+-- Theme: Catppuccin Mocha, the same palette as Ghostty. It also colors Telescope and the statusline.
+require('catppuccin').setup { flavour = 'mocha' }
+vim.cmd.colorscheme 'catppuccin'
 
 -- Statusline as in kickstart: mode, git branch, diagnostics, file, LINE:COLUMN
 local statusline = require 'mini.statusline'
 statusline.setup { use_icons = true } -- Ghostty falls back to JetBrainsMono Nerd Font for icons
 ---@diagnostic disable-next-line: duplicate-set-field
 statusline.section_location = function() return '%2l:%-2v' end
-
--- Statusline colors from Ghostty's palette (Catppuccin Mocha): the numbers are the terminal's 16 colors.
--- Mode blocks use `reverse`, so their text takes the terminal background color.
-local function hl(group, opts) vim.api.nvim_set_hl(0, group, opts) end
-hl('MiniStatuslineModeNormal', { ctermfg = 4, cterm = { reverse = true, bold = true } }) -- blue
-hl('MiniStatuslineModeInsert', { ctermfg = 2, cterm = { reverse = true, bold = true } }) -- green
-hl('MiniStatuslineModeVisual', { ctermfg = 5, cterm = { reverse = true, bold = true } }) -- pink
-hl('MiniStatuslineModeReplace', { ctermfg = 1, cterm = { reverse = true, bold = true } }) -- red
-hl('MiniStatuslineModeCommand', { ctermfg = 3, cterm = { reverse = true, bold = true } }) -- yellow
-hl('MiniStatuslineModeOther', { ctermfg = 6, cterm = { reverse = true, bold = true } }) -- teal
-hl('MiniStatuslineDevinfo', { ctermfg = 7, ctermbg = 0 }) -- git branch and diagnostics
-hl('MiniStatuslineFileinfo', { ctermfg = 7, ctermbg = 0 }) -- file type, encoding, size
-hl('MiniStatuslineFilename', { ctermfg = 7, ctermbg = 'NONE' })
-hl('StatusLine', { ctermfg = 7, ctermbg = 'NONE' })
-hl('StatusLineNC', { ctermfg = 8, ctermbg = 'NONE' })
-hl('MiniStatuslineInactive', { ctermfg = 8, ctermbg = 'NONE' })
 
 -- Telescope. find_files shows hidden files and follows symlinks (dotfiles are mostly both);
 -- .gitignore and .ignore files still hide what they list.

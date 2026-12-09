@@ -4,14 +4,12 @@ alias composer="php -d memory_limit=-1 /opt/homebrew/bin/composer"
 alias c="/opt/homebrew/bin/zed"
 alias e="/opt/homebrew/bin/zed"
 alias v="/opt/homebrew/bin/code"   # VS Code (`code` is cd ~/code)
-alias ez='(cd "$ZDOTDIR" && nvim .zshrc)'   # nvim in ~/.config/zsh, .zshrc open; the shell stays where it is
+alias ez='(cd "$ZDOTDIR" && nvim local.zsh)'   # nvim in ~/.config/zsh, local.zsh open; the shell stays where it is
 alias sz="exec zsh"
-alias art="php artisan"
 alias code="cd ~/code"
 alias w="cd ~/work"
 alias ls="lsd -la"
 alias cat='bat'
-alias tinker="psysh"
 alias .d='cd ~/.dotfiles'
 alias .c='cd ~/.config'
 alias .l='cd ~/.local'
@@ -22,7 +20,7 @@ alias vim="nvim"
 alias gmv="go mod vendor"
 alias nc="n ~/.config"
 alias h="history 0 | sed 's/^[ ]*[0-9]\+[ ]*//' | fzf --layout=reverse --height 50% --tac | pbcopy"
-alias update='brew update; brew upgrade; brew cleanup'
+alias update='brew update; brew upgrade --yes; brew cleanup'   # --yes: Homebrew 7 asks before an upgrade
 alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
 # --------------------------------------------
 alias g="lazygit"
@@ -43,8 +41,6 @@ alias phps="php -S localhost:8811 -t ."
 alias go-lint="golangci-lint -c .golangci.yml run ./pkg/..."
 alias go-format="gofmt -s -w . && goimports -l -w ."
 
-#Laravel
-alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'
 
 # Lock the screen
 alias afk="pmset displaysleepnow"

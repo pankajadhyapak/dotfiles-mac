@@ -1,14 +1,15 @@
-tap "abue-ammar/tinycast"
-tap "anomalyco/tap"
-tap "bufbuild/buf"
+tap "abue-ammar/tinycast", trusted: true
+tap "anomalyco/tap", trusted: true
+tap "bufbuild/buf", trusted: true
 tap "cristipufu/tap"
 tap "crmne/tap"
-tap "felixkratz/formulae"
+tap "felixkratz/formulae", trusted: true
+tap "incoai/tap"
 tap "libracoder/kiri"
 tap "local/pins"
-tap "nikitabobko/tap"
-tap "stripe/stripe-cli"
-tap "teamookla/speedtest"
+tap "nikitabobko/tap", trusted: true
+tap "stripe/stripe-cli", trusted: true
+tap "teamookla/speedtest", trusted: true
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
 # Improved shell history for zsh, bash, fish and nushell
@@ -75,6 +76,8 @@ brew "gpac"
 brew "grep"
 # Agent multiplexer that lives in your terminal
 brew "herdr"
+# Client library for huggingface.co hub
+brew "hf"
 # User-friendly cURL replacement (command-line HTTP client)
 brew "httpie"
 # Tool for managing apps on iOS devices
@@ -129,6 +132,8 @@ brew "pi-coding-agent"
 brew "pkgconf"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
+# Framework for managing multi-language pre-commit hooks
+brew "pre-commit"
 # Protocol buffers (Google's data interchange format)
 brew "protobuf"
 # Interpreted, interactive, object-oriented programming language
@@ -163,6 +168,8 @@ brew "tree-sitter-cli"
 brew "uv"
 # Manage the desktop wallpaper
 brew "wallpaper"
+# Executes a program periodically, showing output fullscreen
+brew "watch"
 # Internet file retriever
 brew "wget"
 # Library to create, extract, and modify Windows Imaging files
@@ -181,6 +188,16 @@ brew "yt-dlp"
 brew "zig"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# The best way of working with Protocol Buffers.
+brew "bufbuild/buf/buf", trusted: true
+# Custom macOS statusbar with shell plugin, interaction and graph support
+brew "felixkratz/formulae/sketchybar", args: ["HEAD"], trusted: true
+# Local inference engine for Apple silicon, built around the model
+brew "incoai/tap/splash", trusted: true
+# Stripe CLI utility
+brew "stripe/stripe-cli/stripe", trusted: true
+# Ookla Speedtest
+brew "teamookla/speedtest/speedtest", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Transfer files from and to an Android smartphone
@@ -189,13 +206,14 @@ cask "android-file-transfer"
 cask "android-studio"
 # Application uninstaller
 cask "appcleaner"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
-cask "local/pins/flutter"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
+# UI toolkit for building applications for mobile, web and desktop
+cask "local/pins/flutter", trusted: true
 # Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
 # Hack patched with Nerd Fonts developer icons
@@ -220,13 +238,12 @@ cask "google-drive"
 cask "handy"
 # Desktop app for terminals and coding agents
 cask "herdr-app"
-# Homebrew's official GUI
-cask "homebrew-app"
 # HTTP(S) debugging proxy, analyzer, and client
 cask "http-toolkit"
 # Tool to optimise images to a smaller size
 cask "imageoptim"
-cask "libracoder/kiri/kiri"
+# Container runtime compatible with the Docker CLI, Compose and buildx
+cask "libracoder/kiri/kiri", trusted: true
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
@@ -241,7 +258,8 @@ cask "raindropio"
 cask "sf-symbols"
 # Displays all open files and sockets in use by all running processes
 cask "sloth"
-cask "cristipufu/tap/strata"
+# Native file manager with instant search, disk usage and dual panes
+cask "cristipufu/tap/strata", trusted: true
 # Xcode Extension for reformatting Swift code
 cask "swiftformat-for-xcode"
 # Minimal GUI for AI code agents
@@ -260,7 +278,8 @@ cask "visual-studio-code"
 cask "vlc"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
-cask "crmne/tap/zapfast"
+# Native WhatsApp client
+cask "crmne/tap/zapfast", trusted: true
 # Multiplayer code editor
 cask "zed"
 # Video communication and virtual meeting platform
@@ -309,7 +328,6 @@ vscode "thinker.copy-as-snippet"
 vscode "tomoki1207.pdf"
 vscode "weekit.flutter-assets-gen2"
 vscode "zhuangtongfa.material-theme"
-npm "@bytebase/dbhub"
 npm "@google/gemini-cli"
 npm "@googleworkspace/cli"
 npm "@houtini/gemini-mcp"
