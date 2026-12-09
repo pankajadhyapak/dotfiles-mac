@@ -74,8 +74,6 @@ brew "gopls"
 brew "gpac"
 # GNU grep, egrep and fgrep
 brew "grep"
-# Agent multiplexer that lives in your terminal
-brew "herdr"
 # Client library for huggingface.co hub
 brew "hf"
 # User-friendly cURL replacement (command-line HTTP client)

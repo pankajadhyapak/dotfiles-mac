@@ -88,10 +88,6 @@ ln -sf "$DOTFILES/tagwm/tagwm.toml" "$XDG_CONFIG_HOME/tagwm/tagwm.toml"
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"
 
-#herdr
-mkdir -p "$XDG_CONFIG_HOME/herdr"
-ln -sf "$DOTFILES/herdr/config.toml" "$XDG_CONFIG_HOME/herdr/config.toml"
-
 #vorssaint: applies ~/.config/vorssaint/settings.plist at each launch; Save in its settings writes it
 rm -rf "$XDG_CONFIG_HOME/vorssaint"
 ln -s "$DOTFILES/vorssaint" "$XDG_CONFIG_HOME"
