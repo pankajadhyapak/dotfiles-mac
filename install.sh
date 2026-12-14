@@ -106,12 +106,6 @@ mkdir -p "$HOME/Library/Services"
 cp -R "$DOTFILES"/finder/services/*.workflow "$HOME/Library/Services/"
 /System/Library/CoreServices/pbs -update
 
-#strata (file manager; the cask doesn't link its CLI, which `open <folder>` in zsh-functions uses)
-if [ -x "/Applications/Strata.app/Contents/Helpers/strata" ]; then
-  sudo mkdir -p /usr/local/bin
-  sudo ln -sf "/Applications/Strata.app/Contents/Helpers/strata" /usr/local/bin/strata
-fi
-
 #rgitlight (repositories.json and state.json stay local)
 mkdir -p "$XDG_CONFIG_HOME/rgitlight"
 ln -sf "$DOTFILES/rgitlight/settings.json" "$XDG_CONFIG_HOME/rgitlight/settings.json"

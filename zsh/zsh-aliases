@@ -50,7 +50,6 @@ alias afk="pmset displaysleepnow"
 alias rsync="/opt/homebrew/bin/rsync"
 
 # Refresh the Brewfile. Go tools come from dev.sh.
-alias brewdump='brew bundle dump -f --no-go --file="$DOTFILES/Brewfile"'
 
 #Claude Code
 # All three skip every permission prompt (--dangerously-skip-permissions).
@@ -59,3 +58,6 @@ alias cl="claude --dangerously-skip-permissions"
 alias cc="claude --dangerously-skip-permissions --continue" # hides the C compiler in this shell; use `command cc` for it
 alias cr="claude --dangerously-skip-permissions --resume"
 alias audiofix="sudo killall coreaudiod"
+
+# Clear the macOS DNS cache (for example a cached "not found" for a new domain).
+alias dnskill="sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
