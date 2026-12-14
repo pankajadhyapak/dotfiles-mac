@@ -100,7 +100,6 @@ export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 #docker (kiri). DOCKER_HOST and not only the docker context: Testcontainers, IDEs and SDKs don't read contexts.
-# Back to Colima: unix://${XDG_CONFIG_HOME:-$HOME/.config}/colima/default/docker.sock (and `colima start`)
 export DOCKER_HOST="unix://$HOME/.kiri/run/docker.sock"
 export PATH="$PATH:$HOME/.kiri/bin" # kiri CLI; Kiri writes this to ~/.zshrc, which ZDOTDIR skips
 # the socket path containers mount (Testcontainers' Ryuk); Kiri serves it inside the VM

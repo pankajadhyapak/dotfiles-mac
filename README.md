@@ -7,7 +7,7 @@
 - [Ghostty](https://ghostty.org) — terminal, with [tmux](https://github.com/tmux/tmux)
 - zsh — no framework; plugins are cloned on first start
 - [Atuin](https://atuin.sh) — shell history
-- [Colima](https://github.com/abiosoft/colima) — Docker runtime
+- Kiri — Docker runtime
 - [catppuccin theme](https://github.com/catppuccin/catppuccin)
 
 ## Install
@@ -39,7 +39,6 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `tinycast/settings.json` | `~/.config/tinycast/settings.json` |
 | `rgitlight/themes/` | `~/.config/rgitlight/themes` |
 | `rgitlight/settings.json` | `~/.config/rgitlight/settings.json` |
-| `colima/colima.yaml` | `~/.config/colima/default/colima.yaml` |
 | `docker/config.json` | `~/.docker/config.json` (copied when missing, not linked) |
 | `git/gitignore` | `~/.gitignore` |
 | `git/hooks.gitconfig` | `~/.config/git/hooks.gitconfig` (gitleaks pre-commit hook) |
@@ -73,12 +72,9 @@ Three files are deliberately not tracked: `local.zsh`, `secrets.zsh` and `sketch
 ```sh
 # Delete any configuration from previous installs
 rm -rf ~/.docker/config.json
-
-colima start
-colima status
 ```
 
-`DOCKER_HOST` points at Colima's socket (set in `zshrc`).
+Kiri (a Homebrew cask) runs Docker. `DOCKER_HOST` points at Kiri's socket (set in `zshrc`).
 
 ## Maintenance
 

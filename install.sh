@@ -44,6 +44,14 @@ ln -sf "$DOTFILES/git/hooks.gitconfig" "$XDG_CONFIG_HOME/git/hooks.gitconfig"
 mkdir -p "$HOME/.docker"
 [ -f "$HOME/.docker/config.json" ] || cp "$DOTFILES/docker/config.json" "$HOME/.docker/config.json"
 
+#kiri (Docker runtime): docker context, ~/.kiri/bin links, builder for docker build.
+# --no-profiles: zshrc already sets PATH and DOCKER_HOST; Kiri would write them to ~/.zshrc, which ZDOTDIR skips
+KIRI="/Applications/Kiri.app/Contents/MacOS/kiri"
+if [ -x "$KIRI" ]; then
+  "$KIRI" setup --use --no-profiles
+  "$KIRI" build-with kiri
+fi
+
 #ghostty
 rm -rf "$XDG_CONFIG_HOME/ghostty"
 ln -s "$DOTFILES/ghostty" "$XDG_CONFIG_HOME"
@@ -122,11 +130,6 @@ ln -s "$DOTFILES/tmux" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/sketchybar"
 ln -s "$DOTFILES/sketchybar" "$XDG_CONFIG_HOME"
 chmod -R +x "$DOTFILES/sketchybar"
-
-#colima
-rm -rf "$XDG_CONFIG_HOME/colima/default/colima.yaml"
-mkdir -p "$XDG_CONFIG_HOME/colima/default"
-ln -s "$DOTFILES/colima/colima.yaml" "$XDG_CONFIG_HOME/colima/default/colima.yaml"
 
 touch ${HOME}/.hushlogin
 

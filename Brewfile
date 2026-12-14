@@ -1,7 +1,7 @@
 tap "abue-ammar/tinycast", trusted: true
 tap "anomalyco/tap", trusted: true
 tap "bufbuild/buf", trusted: true
-tap "cristipufu/tap"
+tap "cristipufu/tap", trusted: { casks: ["strata"] }
 tap "crmne/tap"
 tap "felixkratz/formulae", trusted: true
 tap "incoai/tap"
@@ -28,8 +28,6 @@ brew "cloud-sql-proxy"
 brew "ruby"
 # Dependency manager for Cocoa projects
 brew "cocoapods"
-# Container runtimes on MacOS (and Linux) with minimal setup
-brew "colima"
 # Postgres C API library
 brew "libpq", link: true
 # Dependency Manager for PHP
@@ -96,8 +94,6 @@ brew "lazygit"
 brew "lf"
 # C and C++ client library to the memcached server
 brew "libmemcached"
-# Additional guest agents for Lima
-brew "lima-additional-guestagents"
 # Clone of ls with colorful output, file type icons, and more
 brew "lsd"
 # Keep your Mac's application settings in sync
@@ -206,6 +202,8 @@ cask "android-studio"
 cask "appcleaner"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# Image, video and clipboard optimiser
+cask "clop"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
 # Tool to flash OS images to SD cards & USB drives
@@ -242,6 +240,8 @@ cask "http-toolkit"
 cask "imageoptim"
 # Container runtime compatible with the Docker CLI, Compose and buildx
 cask "libracoder/kiri/kiri", trusted: true
+# Archive manager
+cask "macpacker"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
@@ -257,7 +257,7 @@ cask "sf-symbols"
 # Displays all open files and sockets in use by all running processes
 cask "sloth"
 # Native file manager with instant search, disk usage and dual panes
-cask "cristipufu/tap/strata", trusted: true
+cask "cristipufu/tap/strata-files", trusted: true
 # Xcode Extension for reformatting Swift code
 cask "swiftformat-for-xcode"
 # Minimal GUI for AI code agents
@@ -266,8 +266,6 @@ cask "t3-code@nightly"
 cask "tablepro"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
-# Unpacks archive files
-cask "the-unarchiver"
 # Application launcher and productivity tool
 cask "tinycast"
 # Open-source code editor
