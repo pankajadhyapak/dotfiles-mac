@@ -312,6 +312,7 @@ spotlight_exclusions=(
   "$HOME/mcps"
   "$HOME/ai_tools"
   "$HOME/.t3/worktrees"
+  "$HOME/Documents/worktrees" # Herdr and T3 Code worktrees
   # Go
   "$HOME/go"
   "$HOME/.gobrew"
@@ -334,6 +335,10 @@ spotlight_exclusions=(
   # Editors
   "$HOME/.vscode"
   "$HOME/Library/Application Support/JetBrains"
+  # AI tools: session files that change all the time
+  "$HOME/.claude"
+  "$HOME/.gemini"
+  "$HOME/.copilot"
   # General caches
   "$HOME/.cache"
   "$HOME/Library/Caches"
