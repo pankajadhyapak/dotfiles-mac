@@ -76,9 +76,10 @@ sketchybar --add item chevron left \
 
 sketchybar --add item clock_in  right --set clock_in  update_freq=10   script="$PLUGIN_DIR/clock_in.sh"
 sketchybar --add item clock     right --set clock     update_freq=10   script="$PLUGIN_DIR/clock.sh"    label.padding_left=0 label.padding_right=0
-sketchybar --add alias "Control Center,Battery" right --set "Control Center,Battery" update_freq=3 alias.color=0xffffffff label.drawing=off icon.drawing=off background.padding_left=0 background.padding_right=0
-sketchybar --add item battery   right --set battery   update_freq=120  script="$PLUGIN_DIR/battery.sh" icon.drawing=off label.padding_left=0 --subscribe battery power_source_change system_woke
-sketchybar --add alias "Control Center,WiFi" right --set "Control Center,WiFi" update_freq=3 alias.color=0xffffffff label.drawing=off icon.drawing=off background.padding_left=0 background.padding_right=0
+# Battery: an image from battery.sh (macOS-style outline, percentage inside), drawn at 2x and shown at half scale
+sketchybar --add item battery   right --set battery   update_freq=120  script="$PLUGIN_DIR/battery.sh" label.drawing=off icon="" icon.width=34 icon.padding_left=0 icon.padding_right=0 background.padding_left=6 background.padding_right=6 icon.background.drawing=on icon.background.image.scale=0.5 --subscribe battery power_source_change system_woke
+# WiFi: drawn by wifi.sh. On macOS 27, aliases of menu bar items draw only while the auto-hidden menu bar shows.
+sketchybar --add item wifi right --set wifi update_freq=30 script="$PLUGIN_DIR/wifi.sh" label.drawing=off icon.font="SF Pro:Semibold:15.0" click_script="open 'x-apple.systempreferences:com.apple.wifi-settings-extension'" --subscribe wifi wifi_change system_woke
 # sketchybar --add alias "Stats,RAM_mini" right --set "Stats,RAM_mini" update_freq=3 alias.color=0xffffffff label.drawing=off icon.drawing=off background.padding_left=0 background.padding_right=0
 # sketchybar --add alias "Stats,CPU_mini" right --set "Stats,CPU_mini" update_freq=3 alias.color=0xffffffff label.drawing=off icon.drawing=off background.padding_left=0 background.padding_right=0
 # sketchybar --add alias "Docker Desktop,Item-0" right --set "Docker Desktop,Item-0" update_freq=3 alias.color=0xffffffff label.drawing=off icon.drawing=off background.padding_left=0 background.padding_right=0
