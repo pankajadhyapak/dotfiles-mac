@@ -172,6 +172,8 @@ brew "wimlib"
 brew "wrk"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen"
+# ISO9660+RR manipulation tool
+brew "xorriso"
 # JavaScript package manager
 brew "yarn"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
