@@ -1,0 +1,4 @@
+# Track only the whitelist; Mole writes clean-list.txt and temp files here too.
+*
+!.gitignore
+!whitelist

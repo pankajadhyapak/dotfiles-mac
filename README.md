@@ -37,6 +37,7 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `atuin/config.toml` | `~/.config/atuin/config.toml` |
 | `tagwm/tagwm.toml` | `~/.config/tagwm/tagwm.toml` |
 | `tinycast/settings.json` | `~/.config/tinycast/settings.json` |
+| `mole/` | `~/.config/mole` (only `whitelist` is tracked) |
 | `rgitlight/themes/` | `~/.config/rgitlight/themes` |
 | `rgitlight/settings.json` | `~/.config/rgitlight/settings.json` |
 | `docker/config.json` | `~/.docker/config.json` (copied when missing, not linked) |
