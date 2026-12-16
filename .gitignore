@@ -5,3 +5,4 @@ Brewfile.lock.json
 .claude
 sketchybar/plugins/data.sh
 nvim/nvim-pack-lock.json
+rex/work.lua

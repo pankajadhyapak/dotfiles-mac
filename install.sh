@@ -95,6 +95,10 @@ ln -sf "$DOTFILES/tagwm/tagwm.toml" "$XDG_CONFIG_HOME/tagwm/tagwm.toml"
 rm -rf "$XDG_CONFIG_HOME/mole"
 ln -s "$DOTFILES/mole" "$XDG_CONFIG_HOME"
 
+#rex: the whole folder, so init.lua finds the local work.lua (gitignored) beside it
+rm -rf "$XDG_CONFIG_HOME/rex"
+ln -s "$DOTFILES/rex" "$XDG_CONFIG_HOME"
+
 #tinycast
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"
