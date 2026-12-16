@@ -1,4 +1,3 @@
-tap "abue-ammar/tinycast", trusted: true
 tap "anomalyco/tap", trusted: true
 tap "bufbuild/buf", trusted: true
 tap "cristipufu/tap", trusted: { casks: ["strata"] }
@@ -202,8 +201,10 @@ cask "android-file-transfer"
 cask "android-studio"
 # Application uninstaller
 cask "appcleaner"
+# Chromium-based web browser with a vertical tab sidebar
+cask "ardia"
 # Terminal-based AI coding assistant
-cask "claude-code"
+cask "claude-code@latest"
 # Image, video and clipboard optimiser
 cask "clop"
 # Client for the Dropbox cloud storage service
@@ -214,6 +215,8 @@ cask "etcher"
 cask "local/pins/flutter", trusted: true
 # Monospaced coding typeface with Nerd Fonts icons and unjoined operators
 cask "font-cascadia-mono-nf"
+# Monospaced typeface for Latin and Cyrillic
+cask "font-geist-mono"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
 # Geometric coding typeface based on Iosevka
@@ -254,7 +257,7 @@ cask "pulse"
 cask "qlmarkdown"
 # All-in-one bookmark manager
 cask "raindropio"
-# VS Code-based code editor
+# Code editor
 cask "rscode"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
