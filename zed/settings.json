@@ -6,7 +6,7 @@
   "disable_ai": true,
 
   // Theme and icons (extensions below)
-  "theme": "One Dark Pro",
+  "theme": "Catppuccin Mocha",
   "icon_theme": "Catppuccin Mocha",
   // Zed's One Dark Pro is the base variant (#23272e); these colors make it VS Code's
   // "One Dark Pro Night Flat": one flat #16191d background, the active tab a shade lighter.

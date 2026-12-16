@@ -194,3 +194,12 @@ floating = true
 [[rules]]
 app-id = 'com.pankaj.StreamVault.mac'   # StreamVault
 tags = [9]
+
+[[rules]]
+app-id = 'com.ardia.browser'   # Ardia
+tags = [2]
+
+[[rules]]
+app-id = 'com.rokartur.rscode'   # RSCode
+tab-group = 'coding'
+tags = [3]
