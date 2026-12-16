@@ -60,10 +60,9 @@ ln -s "$DOTFILES/ghostty" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/nvim"
 ln -s "$DOTFILES/nvim" "$XDG_CONFIG_HOME"
 
-#zed (only settings.json and keymap.json; Zed keeps its other state in ~/.config/zed too)
-mkdir -p "$XDG_CONFIG_HOME/zed"
-ln -sf "$DOTFILES/zed/settings.json" "$XDG_CONFIG_HOME/zed/settings.json"
-ln -sf "$DOTFILES/zed/keymap.json" "$XDG_CONFIG_HOME/zed/keymap.json"
+#RSCode (a VS Code fork: same settings file as VS Code)
+mkdir -p "$HOME/Library/Application Support/RSCode/User"
+ln -sf "$DOTFILES/vscode.json" "$HOME/Library/Application Support/RSCode/User/settings.json"
 
 #Vscode
 rm -rf "$HOME/Library/Application Support/Code/User/settings.json"
@@ -104,7 +103,7 @@ ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.js
 rm -rf "$XDG_CONFIG_HOME/vorssaint"
 ln -s "$DOTFILES/vorssaint" "$XDG_CONFIG_HOME"
 
-#finder Quick Actions (right click > Quick Actions): Copy Path, Open in Zed, Open in VS Code.
+#finder Quick Actions (right click > Quick Actions): Copy Path, Open in RSCode, Open in VS Code.
 # copied, not linked: macOS doesn't register linked workflows reliably
 mkdir -p "$HOME/Library/Services"
 cp -R "$DOTFILES"/finder/services/*.workflow "$HOME/Library/Services/"

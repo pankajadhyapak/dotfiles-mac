@@ -45,7 +45,7 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `git/hooks.gitconfig` | `~/.config/git/hooks.gitconfig` (gitleaks pre-commit hook) |
 | `git/gitconfig` | copied to `~/.gitconfig` only if it doesn't exist |
 | `vscode.json` | VS Code `settings.json` |
-| `zed/settings.json` | `~/.config/zed/settings.json` |
+| `vscode.json` | RSCode `settings.json` |
 | `nvim/` | `~/.config/nvim` (minimal `init.lua`, Telescope only) |
 
 ## Machine-specific settings and secrets

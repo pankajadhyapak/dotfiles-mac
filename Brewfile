@@ -254,6 +254,8 @@ cask "pulse"
 cask "qlmarkdown"
 # All-in-one bookmark manager
 cask "raindropio"
+# VS Code-based code editor
+cask "rscode"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
 # Displays all open files and sockets in use by all running processes
@@ -278,8 +280,6 @@ cask "vlc"
 cask "vorssaint"
 # Native WhatsApp client
 cask "crmne/tap/zapfast", trusted: true
-# Multiplayer code editor
-cask "zed"
 # Video communication and virtual meeting platform
 cask "zoom"
 mas "Amphetamine", id: 937984704

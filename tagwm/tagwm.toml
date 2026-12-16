@@ -24,7 +24,7 @@ tag-changed = '''
 [ -z "$TAGWM_WINDOW_ID" ] || exit 0
 case "$TAGWM_VIEW" in
   2) open -a "Google Chrome" ;;
-  3) open -a "Zed" ;;
+  3) open -a "RSCode" ;;
   5) open -a "TablePro" ;;
   7) open -a "Slack" ;;
   8) open -a "rgitlight" ;;
@@ -101,7 +101,7 @@ tags = [3]
 tab-group = 'coding'
 
 [[rules]]
-app-id = 'dev.zed.Zed'   # Zed
+app-id = 'com.rokartur.rscode'   # RSCode
 tags = [3]
 tab-group = 'coding'
 
