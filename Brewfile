@@ -199,8 +199,6 @@ cask "1password"
 cask "android-file-transfer"
 # Tools for building Android applications
 cask "android-studio"
-# Application uninstaller
-cask "appcleaner"
 # Chromium-based web browser with a vertical tab sidebar
 cask "ardia"
 # Terminal-based AI coding assistant
@@ -261,10 +259,10 @@ cask "raindropio"
 cask "rscode"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
-# Configurable menu bar, here fed by tagwm (stablebar/)
-cask "stablebar"
 # Displays all open files and sockets in use by all running processes
 cask "sloth"
+# Configurable menu bar, here fed by tagwm (stablebar/)
+cask "stablebar"
 # Native file manager with instant search, disk usage and dual panes
 cask "cristipufu/tap/strata-files", trusted: true
 # Xcode Extension for reformatting Swift code
@@ -290,6 +288,7 @@ cask "zoom"
 mas "Amphetamine", id: 937984704
 mas "Apple Configurator", id: 1037126344
 mas "AusweisApp", id: 948660805
+mas "BasicClips", id: 6781124119
 mas "Hot Player", id: 6695762404
 mas "HP", id: 1474276998
 mas "S3", id: 6447647340
