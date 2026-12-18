@@ -53,19 +53,29 @@ function wt() {
   cd "${${pick#*$'\t'}%%$'\t'*}"
 }
 
-# ccs - pick a folder with Claude Code sessions (latest first) with fzf, cd into it
-# and resume its latest session with cc. The preview shows the session's recent prompts.
+# ccs - pick a Claude Code session (latest first) with fzf, cd into its folder and resume it.
+# One row for each session, so a folder with several sessions shows each one. The search
+# covers the folder, the title and the session's prompts. The preview shows the prompts.
 function ccs() {
   zmodload -F zsh/stat b:zstat; zmodload zsh/datetime
-  local f dir name title s age mtime w=0 seen=() projects=() ages=() names=() titles=() dirs=() files=()
+  # One rg pass reads all sessions: file <TAB> first cwd <TAB> newest title <TAB> prompts, each once.
+  local -A info
+  local line
+  while IFS= read -r line; do info[${line%%$'\t'*}]=${line#*$'\t'}; done < <(
+    rg -o --no-line-number --with-filename --field-match-separator $'\t' \
+      '"(cwd|aiTitle|lastPrompt)":"(?:[^"\\]|\\.)*"' ~/.claude/projects --glob '*.jsonl' --max-depth 2 2>/dev/null |
+    awk -F'\t' '{
+      k = substr($2, 2, index($2, "\":") - 2); v = substr($2, index($2, "\":\"") + 3); v = substr(v, 1, length(v) - 1)
+      if (k == "cwd" && !($1 in cwd)) cwd[$1] = v
+      else if (k == "aiTitle") title[$1] = v
+      else if (k == "lastPrompt" && !(($1, v) in seen)) { seen[$1, v]; gsub(/\\n/, " ", v); p[$1] = p[$1] (p[$1] == "" ? "" : " · ") v }
+    } END { for (f in cwd) print f "\t" cwd[f] "\t" title[f] "\t" p[f] }')
+
+  local f dir name title prompts s age mtime w=0 ages=() names=() titles=() dirs=() files=() all=()
   for f in ~/.claude/projects/*/*.jsonl(N.om); do
-    # newest file first: skip the older sessions of a project before any grep
-    (( ${projects[(Ie)${f:h}]} )) && continue
-    projects+=("${f:h}")
-    dir=$(grep -m1 -o '"cwd":"[^"]*"' "$f") dir=${${dir#*:\"}%\"}
-    [[ -d $dir && ${seen[(Ie)$dir]} -eq 0 ]] || continue
-    seen+=("$dir")
-    title=$(tail -r "$f" | grep -m1 -o '"aiTitle":"[^"]*"') title=${${title#*:\"}%\"} # newest title, read from the end
+    (( ${+info[$f]} )) || continue
+    IFS=$'\t' read -r dir title prompts <<< "${info[$f]}"
+    [[ -d $dir ]] || continue
     zstat -A mtime +mtime -- "$f"
     s=$(( EPOCHSECONDS - mtime ))
     if (( s < 60 )); then age="now"; elif (( s < 3600 )); then age="$(( s / 60 ))m"; elif (( s < 86400 )); then age="$(( s / 3600 ))h"
@@ -74,14 +84,15 @@ function ccs() {
     name=${dir:t}; [[ ${dir:h:h} == $HOME/Documents/worktrees ]] && name="${dir:h:t}/${dir:t}"
     (( ${#name} > 22 )) && name="${name[1,21]}…"
     (( ${#name} > w )) && w=${#name}
-    ages+=("$age") names+=("$name") titles+=("${title:-(no title)}") dirs+=("$dir") files+=("$f")
+    ages+=("$age") names+=("$name") titles+=("${title:-(no title)}") dirs+=("$dir") files+=("$f") all+=("$prompts")
   done
   (( $#dirs )) || { echo "ccs: no Claude sessions found" >&2; return 1; }
 
   local i rows=() dim=$'\e[2m' hi=$'\e[1;36m' off=$'\e[0m'
   for i in {1..$#dirs}; do
-    rows+=("$(printf '%s%4s%s  %s%-*s%s  %s  %s%s%s' "$dim" "$ages[i]" "$off" "$hi" $w "$names[i]" "$off" \
-      "$titles[i]" "$dim" "${dirs[i]/#$HOME/~}" "$off")"$'\t'"$dirs[i]"$'\t'"$files[i]")
+    # the prompts go last and dim: fzf searches only what it shows, and scrolls to a match there
+    rows+=("$(printf '%s%4s%s  %s%-*s%s  %s  %s%s  %s%s' "$dim" "$ages[i]" "$off" "$hi" $w "$names[i]" "$off" \
+      "$titles[i]" "$dim" "${dirs[i]/#$HOME/~}" "$all[i]" "$off")"$'\t'"$dirs[i]"$'\t'"$files[i]")
   done
 
   # Preview: title, folder, last use, then the session's prompts (each once, oldest first).
@@ -92,12 +103,13 @@ dir={2}; printf '\033[1m%s\033[0m\n\033[2m%s\n%s\033[0m\n\n' "${title:-(no title
 grep -o '"lastPrompt":"[^"]*"' "$f" | cut -d'"' -f4 | awk '!seen[$0]++' | tail -10 | sed 's/\\n/ /g' | awk '{ print "\033[36m›\033[0m " $0 "\n" }'
 EOF
 )
-  dir=$(printf '%s\n' "${rows[@]}" | fzf --ansi --delimiter $'\t' --with-nth 1 --accept-nth 2 \
-    --no-sort --layout reverse --info inline-right --gutter " " --pointer "▌" --prompt "claude ❯ " \
-    --header "enter: cd + cc   esc: cancel" --header-first \
+  local pick; pick=$(printf '%s\n' "${rows[@]}" | fzf --ansi --delimiter $'\t' --with-nth 1 --accept-nth 2,3 \
+    --layout reverse --info inline-right --gutter " " --pointer "▌" --prompt "claude ❯ " \
+    --header "enter: cd + resume   esc: cancel" --header-first \
     --preview "$preview" --preview-window 'right,40%,wrap,border-left,<120(down,45%,wrap,border-top)')
-  [[ -n $dir ]] || return 0
-  cd "$dir" && eval cc # eval: aliases load after this file
+  [[ -n $pick ]] || return 0
+  dir=${pick%%$'\t'*} f=${pick#*$'\t'}
+  cd "$dir" && claude --dangerously-skip-permissions --resume "${f:t:r}"
 }
 
 # Create a new directory and enter it
