@@ -30,7 +30,9 @@ function lib.with(list, ...)
 end
 
 -- A tab in the session labeled `label`, made when missing. Shows that session.
+-- REX_SESSION_NAMING=false stops Claude's Rex hook from renaming the session, so the next call finds it again.
 function lib.tab_in_session(label, window_label, layout)
+  layout.block.options.env = { REX_SESSION_NAMING = "false" }
   local list, err = rex.call("session.list")
   if not list then error(err, 0) end
   local sid
@@ -54,7 +56,7 @@ rex.action{
   title    = "Claude: New Tab",
   category = "Claude",
   run = function(ctx, args)
-    local w, err = rex.session.new_window{ window_label = "claude", layout = lib.terminal(lib.focused_dir(ctx), lib.CLAUDE) }
+    local w, err = rex.session.new_window{ layout = lib.terminal(lib.focused_dir(ctx), lib.CLAUDE) }
     if err then error(err, 0) end
     -- new_window makes the tab active in the session, but the app does not show it without this.
     rex.client.queue("session.select", { session_id = ctx.session_id, window_id = w.window_id })
