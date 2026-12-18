@@ -307,11 +307,11 @@
 		<key>featureAvailable.musicBlock</key>
 		<false/>
 		<key>featureAvailable.notch</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchAccessories</key>
 		<false/>
 		<key>featureAvailable.notchAgents</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchCalendar</key>
 		<false/>
 		<key>featureAvailable.notchDownloads</key>
@@ -325,7 +325,7 @@
 		<key>featureAvailable.notchMascot</key>
 		<false/>
 		<key>featureAvailable.notchNotifications</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchQueue</key>
 		<false/>
 		<key>featureAvailable.notchTimer</key>
@@ -479,7 +479,7 @@
 		<key>lastUpdateIntroVersion</key>
 		<string>3.4.6</string>
 		<key>launchAtLoginWanted</key>
-		<false/>
+		<true/>
 		<key>linearScrollEnabled</key>
 		<false/>
 		<key>linearScrollExceptions</key>
@@ -1115,6 +1115,8 @@
 		<true/>
 		<key>panelControlWindowsExpanded</key>
 		<false/>
+		<key>panelDiskOrder</key>
+		<string></string>
 		<key>panelNavigationEnabled</key>
 		<true/>
 		<key>panelShowBrightness</key>
@@ -1446,7 +1448,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"text":"","opacity":0.4,"size":0.3,"rotation":0,"color":"white","kind":"none","anchor":"bottomTrailing"}</string>
+		<string>{"text":"","opacity":0.4,"color":"white","size":0.3,"anchor":"bottomTrailing","kind":"none","rotation":0}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>

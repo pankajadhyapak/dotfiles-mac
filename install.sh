@@ -103,9 +103,8 @@ ln -s "$DOTFILES/rex" "$XDG_CONFIG_HOME"
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"
 
-#vorssaint: applies ~/.config/vorssaint/settings.plist at each launch; Save in its settings writes it
-rm -rf "$XDG_CONFIG_HOME/vorssaint"
-ln -s "$DOTFILES/vorssaint" "$XDG_CONFIG_HOME"
+#vorssaint: not linked. It applies ~/.config/vorssaint/settings.plist at each launch, over changes not saved to it.
+# vorssaint/settings.plist is a manual backup: Settings > Import settings / Export settings.
 
 #finder Quick Actions (right click > Quick Actions): Copy Path, Open in RSCode, Open in VS Code.
 # copied, not linked: macOS doesn't register linked workflows reliably
