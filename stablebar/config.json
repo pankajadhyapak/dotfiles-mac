@@ -1,0 +1,191 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
+  "theme": {
+    "id": "clear"
+  },
+  "bar": {
+    "offset": 0,
+    "height": 32,
+    "keepWindowsClear": false,
+    "appearance": null,
+    "motion": "bouncy"
+  },
+  "defaults": {
+    "fontName": "JetBrainsMono Nerd Font",
+    "fontWeight": "bold",
+    "fontSize": 14,
+    "paddingHorizontal":4
+  },
+  "providers": {
+    "tagwm": {
+      "type": "stream",
+      "command": "/opt/homebrew/bin/python3 -I \"$CONFIG_DIR/tagwm-stream.py\""
+    }
+  },
+  "widgets": [
+    {
+      "id": "apple",
+      "type": "appleMenu",
+      "position": "left"
+    },
+    {
+      "id": "tagwm-tags",
+      "type": "provider",
+      "provider": "tagwm",
+      "position": "left",
+      "layout": {
+        "type": "list",
+        "source": "tags",
+        "orientation": "horizontal",
+        "style": {
+          "spacing": 2
+        },
+        "row": {
+          "type": "row",
+          "onClickField": "cmd",
+          "children": [
+            {
+              "type": "field",
+              "field": "current",
+              "hideWhenEmpty": "current",
+              "alignment": "center",
+              "style": {
+                "minWidth": 22,
+                "height": 22,
+                "paddingHorizontal": 4,
+                "cornerRadius": 6,
+                "background": "@token.accent",
+                "foreground": "@token.surface",
+                "fontWeight": "semibold"
+              }
+            },
+            {
+              "type": "field",
+              "field": "other",
+              "hideWhenEmpty": "other",
+              "alignment": "center",
+              "style": {
+                "minWidth": 22,
+                "height": 22,
+                "paddingHorizontal": 4,
+                "cornerRadius": 11,
+                "foreground": "@token.text",
+                "fontWeight": "semibold"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tagwm-layout",
+      "type": "provider",
+      "provider": "tagwm",
+      "position": "left",
+      "layout": {
+        "type": "field",
+        "field": "layout"
+      },
+      "onClick": "[ \"$BUTTON\" = right ] && ~/.local/bin/tagwm setlayout 0 || ~/.local/bin/tagwm cyclelayout 1"
+    },
+    {
+      "id": "tagwm-app",
+      "type": "provider",
+      "provider": "tagwm",
+      "position": "left",
+      "layout": {
+        "type": "field",
+        "field": "app",
+        "style": {
+          "maxWidth": 360
+        }
+      },
+      "priority": 1
+    },
+    {
+      "id": "data",
+      "type": "script",
+      "position": "right",
+      "command": "\"$CONFIG_DIR/data.sh\"",
+      "interval": 30
+    },
+    {
+      "id": "battery",
+      "type": "battery",
+      "position": "right",
+      "layout": null
+    },
+    {
+      "id": "clock",
+      "type": "clock",
+      "position": "right",
+      "format": "EEE d MMM  HH:mm",
+      "details": true
+    },
+    {
+      "details": true,
+      "format": "h:mm a",
+      "id": "widget-19a39155",
+      "position": "right",
+      "type": "clock",
+      "display": "all",
+      "timeZone": "Asia/Calcutta"
+    },
+    {
+      "details": true,
+      "id": "widget-4ef1204c",
+      "position": "right",
+      "type": "audio",
+      "display": "all"
+    },
+    {
+      "id": "widget-f3d90c40",
+      "position": "right",
+      "type": "quickToggles",
+      "display": "all"
+    }
+  ],
+  "profiles": [
+    {
+      "configuration": {
+        "widgetOverrides": {
+          "widget-19a39155": {
+            "style": {
+              "foreground": {
+                "dark": "@token.critical",
+                "light": "@token.text"
+              }
+            }
+          }
+        },
+        "bar": {
+          "followsWallpaper": false
+        }
+      },
+      "name": "Catppuccin edits",
+      "when": {
+        "theme": "catppuccin"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "enabled": false,
+      "id": "tailscale",
+      "settings": {},
+      "version": "1.1.1"
+    }
+  ],
+  "widgetOrder": [
+    "apple",
+    "tagwm-tags",
+    "tagwm-layout",
+    "tagwm-app",
+    "data",
+    "battery",
+    "clock",
+    "widget-19a39155",
+    "widget-4ef1204c",
+    "widget-f3d90c40"
+  ]
+}

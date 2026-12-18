@@ -261,6 +261,8 @@ cask "raindropio"
 cask "rscode"
 # Tool that provides consistent, highly configurable symbols for apps
 cask "sf-symbols"
+# Configurable menu bar, here fed by tagwm (stablebar/)
+cask "stablebar"
 # Displays all open files and sockets in use by all running processes
 cask "sloth"
 # Native file manager with instant search, disk usage and dual panes

@@ -99,6 +99,10 @@ ln -s "$DOTFILES/mole" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/rex"
 ln -s "$DOTFILES/rex" "$XDG_CONFIG_HOME"
 
+#stablebar (trial bar; tagwm-stream.py feeds it tagwm's state)
+rm -rf "$XDG_CONFIG_HOME/stablebar"
+ln -s "$DOTFILES/stablebar" "$XDG_CONFIG_HOME"
+
 #tinycast
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"

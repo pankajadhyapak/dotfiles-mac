@@ -37,6 +37,7 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `atuin/config.toml` | `~/.config/atuin/config.toml` |
 | `tagwm/tagwm.toml` | `~/.config/tagwm/tagwm.toml` |
 | `rex/` | `~/.config/rex` (`init.lua`: shared helpers and the Claude tab action; `work.lua`, the work actions, is local and not tracked) |
+| `stablebar/` | `~/.config/stablebar` (StableBar bar; `tagwm-stream.py` streams tagwm's tags, layout and focused app to it) |
 | `tinycast/settings.json` | `~/.config/tinycast/settings.json` |
 | `mole/` | `~/.config/mole` (only `whitelist` is tracked) |
 | `rgitlight/themes/` | `~/.config/rgitlight/themes` |
