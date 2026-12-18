@@ -20,6 +20,8 @@
   "chat.disableAIFeatures": true,
   "window.titleBarStyle": "native",
   "window.customTitleBarVisibility": "never",
+  "window.restoreWindows": "one",
+  "workbench.statusBar.visible": false,
   // "editor.formatOnSave": true,
   // "editor.codeActionsOnSave": {
   //   "source.fixAll": "always",

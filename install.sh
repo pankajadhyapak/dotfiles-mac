@@ -60,9 +60,9 @@ ln -s "$DOTFILES/ghostty" "$XDG_CONFIG_HOME"
 rm -rf "$XDG_CONFIG_HOME/nvim"
 ln -s "$DOTFILES/nvim" "$XDG_CONFIG_HOME"
 
-#RSCode (a VS Code fork: same settings file as VS Code)
-mkdir -p "$HOME/Library/Application Support/RSCode/User"
-ln -sf "$DOTFILES/vscode.json" "$HOME/Library/Application Support/RSCode/User/settings.json"
+#RSCode (a VS Code fork: same settings file as VS Code; its data folder is ~/.rscode)
+mkdir -p "$HOME/.rscode/User"
+ln -sf "$DOTFILES/vscode.json" "$HOME/.rscode/User/settings.json"
 
 #Vscode
 rm -rf "$HOME/Library/Application Support/Code/User/settings.json"
