@@ -23,7 +23,7 @@ focus-follows-mouse = false  # the window under the pointer takes focus once it 
 tag-changed = '''
 [ -z "$TAGWM_WINDOW_ID" ] || exit 0
 case "$TAGWM_VIEW" in
-  2) open -a "Google Chrome" ;;
+  2) open -a "Ardia" ;;
   3) open -a "RSCode" ;;
   5) open -a "TablePro" ;;
   7) open -a "Slack" ;;
