@@ -14,7 +14,7 @@
     "fontName": "JetBrainsMono Nerd Font",
     "fontWeight": "bold",
     "fontSize": 14,
-    "paddingHorizontal":4
+    "paddingHorizontal": 2
   },
   "providers": {
     "tagwm": {
@@ -110,26 +110,50 @@
       "interval": 30
     },
     {
-      "id": "battery",
-      "type": "battery",
+      "id": "wifi",
+      "type": "wifi",
       "position": "right",
-      "layout": null
+      "layout": {
+        "type": "symbol",
+        "source": "icon"
+      }
+    },
+    {
+      "id": "battery",
+      "type": "script",
+      "position": "right",
+      "command": "\"$CONFIG_DIR/battery.sh\"",
+      "interval": 120,
+      "events": [
+        "powerSourceChange",
+        "wake"
+      ],
+      "layout": {
+        "type": "image",
+        "source": "image",
+        "fit": "fit",
+        "style": {
+          "width": 34,
+          "height": 15
+        }
+      }
     },
     {
       "id": "clock",
       "type": "clock",
       "position": "right",
-      "format": "EEE d MMM  HH:mm",
+      "format": "EEE d MMM HH:mm",
       "details": true
     },
     {
-      "details": true,
+      "details": false,
       "format": "h:mm a",
       "id": "widget-19a39155",
       "position": "right",
       "type": "clock",
       "display": "all",
-      "timeZone": "Asia/Calcutta"
+      "timeZone": "Asia/Calcutta",
+      "tooltip": null
     },
     {
       "details": true,
@@ -145,35 +169,33 @@
       "display": "all"
     }
   ],
-  "profiles": [
-    {
-      "configuration": {
-        "widgetOverrides": {
-          "widget-19a39155": {
-            "style": {
-              "foreground": {
-                "dark": "@token.critical",
-                "light": "@token.text"
-              }
-            }
-          }
-        },
-        "bar": {
-          "followsWallpaper": false
-        }
-      },
-      "name": "Catppuccin edits",
-      "when": {
-        "theme": "catppuccin"
-      }
-    }
-  ],
   "packages": [
     {
-      "enabled": false,
-      "id": "tailscale",
-      "settings": {},
-      "version": "1.1.1"
+      "enabled": true,
+      "id": "ai-usage",
+      "settings": {
+        "antigravity": "Off",
+        "antigravityModels": "Gemini",
+        "claude": "Session and week",
+        "claudeAccounts": "",
+        "codex": "Off",
+        "layout": "One line",
+        "meters": "Hide",
+        "percentages": "Show",
+        "percentagesShow": "What's used",
+        "resetTimes": "Hide",
+        "updates": "Every 5 minutes"
+      },
+      "version": "1.6.1"
+    },
+    {
+      "enabled": true,
+      "id": "weather",
+      "settings": {
+        "location": "berlin",
+        "units": "metric"
+      },
+      "version": "1.0.3"
     }
   ],
   "widgetOrder": [
@@ -181,11 +203,28 @@
     "tagwm-tags",
     "tagwm-layout",
     "tagwm-app",
+    "weather",
     "data",
+    "wifi",
     "battery",
     "clock",
     "widget-19a39155",
     "widget-4ef1204c",
-    "widget-f3d90c40"
-  ]
+    "widget-f3d90c40",
+    "ai-usage"
+  ],
+  "widgetOverrides": {
+    "ai-usage": {
+      "enabled": true,
+      "position": "right",
+      "style": {
+        "paddingTrailing": 12
+      }
+    },
+    "weather": {
+      "enabled": true,
+      "position": "right",
+      "display": "all"
+    }
+  }
 }
