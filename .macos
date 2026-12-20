@@ -233,6 +233,10 @@ defaults write com.apple.dock show-process-indicators -bool true
 # Automatically hide and show the Dock
 defaults write com.apple.dock autohide -bool true
 
+# Show the Dock with no delay and a fast animation
+defaults write com.apple.dock autohide-delay -float 0
+defaults write com.apple.dock autohide-time-modifier -float 0.25
+
 # Don’t show recent applications in Dock
 defaults write com.apple.dock show-recents -bool false
 
