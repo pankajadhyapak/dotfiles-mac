@@ -1,5 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/Seb-GRAF/StableBar/v0.23.0/stablebar.schema.json",
+  "includes": [
+    "widgets/tagwm.json",
+    "widgets/data.json"
+  ],
   "theme": {
     "id": "clear"
   },
@@ -16,98 +20,11 @@
     "fontSize": 14,
     "paddingHorizontal": 2
   },
-  "providers": {
-    "tagwm": {
-      "type": "stream",
-      "command": "/opt/homebrew/bin/python3 -I \"$CONFIG_DIR/tagwm-stream.py\""
-    }
-  },
   "widgets": [
     {
       "id": "apple",
       "type": "appleMenu",
       "position": "left"
-    },
-    {
-      "id": "tagwm-tags",
-      "type": "provider",
-      "provider": "tagwm",
-      "position": "left",
-      "layout": {
-        "type": "list",
-        "source": "tags",
-        "orientation": "horizontal",
-        "style": {
-          "spacing": 2
-        },
-        "row": {
-          "type": "row",
-          "onClickField": "cmd",
-          "children": [
-            {
-              "type": "field",
-              "field": "current",
-              "hideWhenEmpty": "current",
-              "alignment": "center",
-              "style": {
-                "minWidth": 22,
-                "height": 22,
-                "paddingHorizontal": 4,
-                "cornerRadius": 6,
-                "background": "@token.accent",
-                "foreground": "@token.surface",
-                "fontWeight": "semibold"
-              }
-            },
-            {
-              "type": "field",
-              "field": "other",
-              "hideWhenEmpty": "other",
-              "alignment": "center",
-              "style": {
-                "minWidth": 22,
-                "height": 22,
-                "paddingHorizontal": 4,
-                "cornerRadius": 11,
-                "foreground": "@token.text",
-                "fontWeight": "semibold"
-              }
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "tagwm-layout",
-      "type": "provider",
-      "provider": "tagwm",
-      "position": "left",
-      "layout": {
-        "type": "field",
-        "field": "layout"
-      },
-      "onClick": "[ \"$BUTTON\" = right ] && ~/.local/bin/tagwm setlayout 0 || ~/.local/bin/tagwm cyclelayout 1"
-    },
-    {
-      "id": "tagwm-app",
-      "type": "provider",
-      "provider": "tagwm",
-      "position": "left",
-      "layout": {
-        "type": "field",
-        "field": "app",
-        "style": {
-          "maxWidth": 360
-        }
-      },
-      "priority": 1
-    },
-    {
-      "id": "data",
-      "type": "script",
-      "position": "right",
-      "command": "\"$CONFIG_DIR/data.sh\"",
-      "interval": 30
     },
     {
       "id": "wifi",

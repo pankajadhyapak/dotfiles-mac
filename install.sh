@@ -102,6 +102,8 @@ ln -s "$DOTFILES/rex" "$XDG_CONFIG_HOME"
 #stablebar (trial bar; tagwm-stream.py feeds it tagwm's state)
 rm -rf "$XDG_CONFIG_HOME/stablebar"
 ln -s "$DOTFILES/stablebar" "$XDG_CONFIG_HOME"
+# widgets/data.json is gitignored, but config.json includes it: an empty module keeps the bar valid
+[ -f "$DOTFILES/stablebar/widgets/data.json" ] || echo '{}' > "$DOTFILES/stablebar/widgets/data.json"
 
 #tinycast
 mkdir -p "$XDG_CONFIG_HOME/tinycast"

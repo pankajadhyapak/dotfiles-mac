@@ -7,5 +7,6 @@ sketchybar/plugins/data.sh
 nvim/nvim-pack-lock.json
 rex/work.lua
 stablebar/data.sh
+stablebar/widgets/data.json
 stablebar/ai-usage-*
 stablebar/packages/
