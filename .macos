@@ -138,6 +138,40 @@ defaults write com.apple.frameworks.diskimages skip-verify-remote -bool true
 # Four-letter codes for the other view modes: `icnv`, `clmv`, `glyv`
 defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 
+# Keep folders on top when sorting by name
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
+
+# Remove items from the Trash after 30 days
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true
+
+# Do not show external disks and removable media on the desktop
+defaults write com.apple.finder ShowExternalHardDrivesOnDesktop -bool false
+defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool false
+
+# Finder: add a Quit item to the Finder menu
+defaults write com.apple.finder QuitMenuItem -bool true
+
+# Group items by kind, sorted by name within each group
+defaults write com.apple.finder FXPreferredGroupBy -string "Kind"
+defaults write com.apple.finder FXArrangeGroupViewBy -string "Name"
+
+# Open and Save dialogs: sort by date created
+defaults write com.apple.finder FK_ArrangeBy -string "Date Created"
+
+# Sidebar: hide Recent Tags
+defaults write com.apple.finder ShowRecentTags -bool false
+
+# Toolbar: Back, Path, AirDrop, View, Group, New Folder, Share, Action, Search
+# XML keeps the numbers as integers; the old-style { } format saves them as strings
+defaults write com.apple.finder "NSToolbar Configuration Browser" '<dict>
+  <key>TB Item Identifiers</key><array><string>com.apple.finder.BACK</string><string>com.apple.finder.PATH</string><string>com.apple.finder.AirD</string><string>com.apple.finder.SWCH</string><string>NSToolbarSpaceItem</string><string>com.apple.finder.ARNG</string><string>NSToolbarSpaceItem</string><string>com.apple.finder.NFLD</string><string>com.apple.finder.SHAR</string><string>com.apple.finder.ACTN</string><string>NSToolbarSpaceItem</string><string>com.apple.finder.SRCH</string></array>
+  <key>TB Default Item Identifiers</key><array><string>com.apple.finder.BACK</string><string>com.apple.finder.SWCH</string><string>NSToolbarSpaceItem</string><string>com.apple.finder.ARNG</string><string>NSToolbarSpaceItem</string><string>com.apple.finder.SHAR</string><string>com.apple.finder.LABL</string><string>com.apple.finder.ACTN</string><string>NSToolbarSpaceItem</string><string>com.apple.finder.SRCH</string><string>com.apple.finder.SIRI</string></array>
+  <key>TB Display Mode</key><integer>2</integer>
+  <key>TB Icon Size Mode</key><integer>1</integer>
+  <key>TB Size Mode</key><integer>1</integer>
+  <key>TB Is Shown</key><true/>
+</dict>'
+
 ###############################################################################
 # Language, region, date and time                                             #
 ###############################################################################
@@ -212,14 +246,14 @@ defaults write com.apple.dock largesize -int 85
 # Activity Monitor                                                            #
 ###############################################################################
 
-# Show the main window when launching Activity Monitor
-defaults write com.apple.ActivityMonitor OpenMainWindow -bool true
+# Do not show the main window when launching Activity Monitor
+defaults write com.apple.ActivityMonitor OpenMainWindow -bool false
 
 # Visualize CPU usage in the Activity Monitor Dock icon
 defaults write com.apple.ActivityMonitor IconType -int 5
 
-# Show all processes in Activity Monitor
-defaults write com.apple.ActivityMonitor ShowCategory -int 0
+# Show all processes in Activity Monitor (100 = View > All Processes)
+defaults write com.apple.ActivityMonitor ShowCategory -int 100
 
 # Sort Activity Monitor results by CPU usage
 defaults write com.apple.ActivityMonitor SortColumn -string "CPUUsage"
@@ -230,19 +264,23 @@ defaults write com.apple.ActivityMonitor SortDirection -int 0
 # TextEdit, Disk Utility and QuickTime                                        #
 ###############################################################################
 
+# TextEdit and QuickTime are sandboxed: they read their container, not ~/Library/Preferences
+textedit=~/Library/Containers/com.apple.TextEdit/Data/Library/Preferences/com.apple.TextEdit
+quicktime=~/Library/Containers/com.apple.QuickTimePlayerX/Data/Library/Preferences/com.apple.QuickTimePlayerX
+
 # Use plain text mode for new TextEdit documents
-defaults write com.apple.TextEdit RichText -int 0
+defaults write "$textedit" RichText -int 0
 
 # Open and save files as UTF-8 in TextEdit
-defaults write com.apple.TextEdit PlainTextEncoding -int 4
-defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
+defaults write "$textedit" PlainTextEncoding -int 4
+defaults write "$textedit" PlainTextEncodingForWrite -int 4
 
 # Enable the debug menu in Disk Utility
 defaults write com.apple.DiskUtility DUDebugMenuEnabled -bool true
 defaults write com.apple.DiskUtility advanced-image-options -bool true
 
 # Auto-play videos when opened with QuickTime Player
-defaults write com.apple.QuickTimePlayerX MGPlayMovieOnOpen -bool true
+defaults write "$quicktime" MGPlayMovieOnOpen -bool true
 
 
 ###############################################################################
@@ -258,6 +296,10 @@ sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownl
 
 # Install System data files & security updates
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate ConfigDataInstall -bool true
+
+# Install macOS updates automatically
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool true
 
 # Automatically download apps purchased on other Macs
 # defaults write com.apple.SoftwareUpdate ConfigDataInstall -int 1
@@ -294,6 +336,10 @@ defaults write com.google.Chrome NSRequiresAquaSystemAppearance -bool YES
 # remove all apps from dock
 defaults write com.apple.dock persistent-apps -array
 defaults write com.apple.dock persistent-others -array
+
+# Keep only the Apps launcher in the Dock
+defaults write com.apple.dock persistent-apps -array-add '<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>/System/Applications/Apps.app/</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>'
+
 
 ###############################################################################
 # Spotlight                                                                   #
