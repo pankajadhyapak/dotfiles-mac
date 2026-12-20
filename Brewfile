@@ -6,6 +6,7 @@ tap "felixkratz/formulae", trusted: true
 tap "incoai/tap"
 tap "libracoder/kiri"
 tap "local/pins"
+tap "macos-fuse-t/cask"
 tap "nikitabobko/tap", trusted: true
 tap "stripe/stripe-cli", trusted: true
 tap "teamookla/speedtest", trusted: true
@@ -23,6 +24,8 @@ brew "bpytop"
 brew "cliclick"
 # Utility for connecting securely to your Cloud SQL instances
 brew "cloud-sql-proxy"
+# Cross-platform make
+brew "cmake"
 # Powerful, clean, object-oriented scripting language
 brew "ruby"
 # Dependency manager for Cocoa projects
@@ -205,6 +208,8 @@ cask "ardia"
 cask "claude-code@latest"
 # Image, video and clipboard optimiser
 cask "clop"
+# Data recovery software
+cask "disk-drill"
 # Client for the Dropbox cloud storage service
 cask "dropbox"
 # Tool to flash OS images to SD cards & USB drives
@@ -223,6 +228,8 @@ cask "font-ioskeley-mono"
 cask "font-jetbrains-mono-nerd-font"
 # Monospaced coding font with Nerd Fonts icons
 cask "font-maple-mono-nf"
+# LibFUSE implementation that doesn't use kernel extensions
+cask "macos-fuse-t/cask/fuse-t", trusted: true
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
