@@ -6,8 +6,6 @@
 	<dict>
 		<key>appAppearance</key>
 		<string>system</string>
-		<key>appOutputDevices</key>
-		<dict/>
 		<key>appUpdatesCheckFrequency</key>
 		<string>off</string>
 		<key>appUpdatesIncludeAppStore</key>
@@ -49,9 +47,15 @@
 		<array>
 			<string>com.apple.finder</string>
 			<string>com.apple.mobilephone</string>
+			<string>BasicAppleGuy.BasicClips</string>
+			<string>com.pais.handy</string>
+			<string>beardfm.Stash</string>
+			<string>com.superlogical.rex</string>
+			<string>dev.herdr.app</string>
+			<string>com.t3tools.t3code</string>
 		</array>
 		<key>batteryLimitPercent</key>
-		<integer>10</integer>
+		<integer>20</integer>
 		<key>bluetoothSleepEnabled</key>
 		<false/>
 		<key>bluetoothSleepRestoreOnWake</key>
@@ -73,7 +77,7 @@
 		<key>cameraPreviewShortcutEnabled</key>
 		<false/>
 		<key>clamshellPreferred</key>
-		<false/>
+		<true/>
 		<key>cleanerScheduleFrequency</key>
 		<string>off</string>
 		<key>cleanerScheduleHour</key>
@@ -149,9 +153,9 @@
 		<key>commandBarEmojiShortcutEnabled</key>
 		<false/>
 		<key>commandBarEmojiSkinTone</key>
-		<string></string>
+		<string>light</string>
 		<key>commandBarEmojiTileSize</key>
-		<string>medium</string>
+		<string>large</string>
 		<key>commandBarFileIgnores</key>
 		<string></string>
 		<key>commandBarHidden</key>
@@ -163,7 +167,7 @@
 		<key>commandBarShortcut</key>
 		<string>option:49</string>
 		<key>commandBarShortcutEnabled</key>
-		<false/>
+		<true/>
 		<key>ddcVolumeMaximum</key>
 		<integer>100</integer>
 		<key>ddcVolumeMinimum</key>
@@ -173,7 +177,7 @@
 		<key>defaultDurationMinutes</key>
 		<integer>0</integer>
 		<key>dimScreenOnLidClose</key>
-		<false/>
+		<true/>
 		<key>diskEjectExcludedVolumes</key>
 		<array/>
 		<key>diskImageInstallerRevealsApp</key>
@@ -203,7 +207,7 @@
 		<key>dockPreviewCurrentSpaceOnly</key>
 		<false/>
 		<key>dockPreviewEnabled</key>
-		<false/>
+		<true/>
 		<key>dockPreviewKeepDockVisible</key>
 		<false/>
 		<key>dockPreviewOpenDelay</key>
@@ -237,7 +241,7 @@
 		<key>featureAvailable.cameraPreview</key>
 		<false/>
 		<key>featureAvailable.cleaner</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.cleaningMode</key>
 		<true/>
 		<key>featureAvailable.clipboardHistory</key>
@@ -245,9 +249,9 @@
 		<key>featureAvailable.colorPicker</key>
 		<false/>
 		<key>featureAvailable.commandBar</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.connectedDevices</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.diskImageInstaller</key>
 		<false/>
 		<key>featureAvailable.dockClick</key>
@@ -279,7 +283,7 @@
 		<key>featureAvailable.mediaTools</key>
 		<false/>
 		<key>featureAvailable.micMute</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.middleClick</key>
 		<false/>
 		<key>featureAvailable.mixer</key>
@@ -309,7 +313,7 @@
 		<key>featureAvailable.notch</key>
 		<true/>
 		<key>featureAvailable.notchAccessories</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchAgents</key>
 		<true/>
 		<key>featureAvailable.notchCalendar</key>
@@ -317,7 +321,7 @@
 		<key>featureAvailable.notchDownloads</key>
 		<false/>
 		<key>featureAvailable.notchGestures</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.notchLiveEqualizer</key>
 		<false/>
 		<key>featureAvailable.notchLyrics</key>
@@ -339,11 +343,11 @@
 		<key>featureAvailable.quickLauncher</key>
 		<false/>
 		<key>featureAvailable.quickToggles</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.quitApps</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.quitWindowProtection</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.radialMenu</key>
 		<false/>
 		<key>featureAvailable.scratchpad</key>
@@ -351,7 +355,7 @@
 		<key>featureAvailable.screenOCR</key>
 		<false/>
 		<key>featureAvailable.screenRecorder</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.screenshot</key>
 		<true/>
 		<key>featureAvailable.scrollHorizontal</key>
@@ -373,11 +377,11 @@
 		<key>featureAvailable.superKey</key>
 		<false/>
 		<key>featureAvailable.switcher</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.textSnippets</key>
 		<false/>
 		<key>featureAvailable.uninstaller</key>
-		<false/>
+		<true/>
 		<key>featureAvailable.urlCleaner</key>
 		<false/>
 		<key>featureAvailable.wallpaper</key>
@@ -425,9 +429,9 @@
 		<key>keepAwakeActiveIcon</key>
 		<string>vorssaint</string>
 		<key>keepAwakeAllowDisplaySleep</key>
-		<false/>
+		<true/>
 		<key>keepAwakeAutoStart</key>
-		<false/>
+		<true/>
 		<key>keepAwakeAutomationRequireAll</key>
 		<false/>
 		<key>keepAwakeConnectedToPower</key>
@@ -577,7 +581,7 @@
 		<key>menuBarCPUTemperature</key>
 		<false/>
 		<key>menuBarCombineTemperatures</key>
-		<true/>
+		<false/>
 		<key>menuBarConnectedDevices</key>
 		<false/>
 		<key>menuBarDiskActivity</key>
@@ -629,9 +633,9 @@
 		<key>micMuteMenuBarIndicator</key>
 		<true/>
 		<key>micMuteShortcut</key>
-		<string>control+option+command:46</string>
+		<string>shift+command:46</string>
 		<key>micMuteShortcutEnabled</key>
-		<false/>
+		<true/>
 		<key>middleClickEnabled</key>
 		<false/>
 		<key>middleClickExceptions</key>
@@ -793,11 +797,11 @@
 		<key>notchAgentsClaude</key>
 		<true/>
 		<key>notchAgentsCodex</key>
-		<true/>
+		<false/>
 		<key>notchAgentsCopilot</key>
-		<true/>
+		<false/>
 		<key>notchAgentsCursor</key>
-		<true/>
+		<false/>
 		<key>notchAgentsDailyBudget</key>
 		<real>0.0</real>
 		<key>notchAgentsEnabled</key>
@@ -811,7 +815,7 @@
 		<key>notchAgentsLimitAlert</key>
 		<true/>
 		<key>notchAgentsLimitDisplay</key>
-		<string>remaining</string>
+		<string>used</string>
 		<key>notchAgentsLimitFocus</key>
 		<string>mostUsed</string>
 		<key>notchAgentsLimitThreshold</key>
@@ -819,7 +823,7 @@
 		<key>notchAgentsLiveActivity</key>
 		<true/>
 		<key>notchAgentsOpenCode</key>
-		<true/>
+		<false/>
 		<key>notchAgentsPeriod</key>
 		<string>today</string>
 		<key>notchAgentsPriceUpdates</key>
@@ -883,7 +887,7 @@
 		<key>notchCustomWidth</key>
 		<real>440</real>
 		<key>notchDismissNativeNotifications</key>
-		<false/>
+		<true/>
 		<key>notchDisplay</key>
 		<string>automatic</string>
 		<key>notchDownloadsEnabled</key>
@@ -891,15 +895,15 @@
 		<key>notchDragReveal</key>
 		<true/>
 		<key>notchEnabled</key>
-		<false/>
+		<true/>
 		<key>notchGesturesEnabled</key>
 		<true/>
 		<key>notchHapticFeedback</key>
 		<true/>
 		<key>notchHiddenControls</key>
-		<string>keyboardLight,microphone,screenshot,recording,speedTest,panel,commandBar,scratchpad</string>
+		<string>commandBar,keyboardLight,microphone,music,panel,scratchpad,screenshot,speedTest</string>
 		<key>notchHiddenModules</key>
-		<string></string>
+		<string>agents,captures,controls</string>
 		<key>notchHiddenShowsActivity</key>
 		<false/>
 		<key>notchHideInCaptures</key>
@@ -979,15 +983,15 @@
 		<key>notchMicrophone</key>
 		<true/>
 		<key>notchModuleOrder</key>
-		<string></string>
+		<string>agents,controls,mixer,music,clipboard,captures,files,system,tools,calendar,notifications,timer,camera,downloads,scratchpad,watch</string>
 		<key>notchMusicActivity</key>
 		<false/>
 		<key>notchMusicShowVolume</key>
-		<false/>
+		<true/>
 		<key>notchNotificationsEnabled</key>
 		<true/>
 		<key>notchOpenOnHover</key>
-		<false/>
+		<true/>
 		<key>notchOpensActivity</key>
 		<true/>
 		<key>notchOutlineEnabled</key>
@@ -1008,6 +1012,7 @@
 		<true/>
 		<key>notchQuickAccessLayout</key>
 		<data>
+		eyJidXR0b25zIjpbXSwidmVyc2lvbiI6MX0=
 		</data>
 		<key>notchQuickPanel</key>
 		<true/>
@@ -1030,7 +1035,7 @@
 		<key>notchShortcutEnabled</key>
 		<false/>
 		<key>notchShowInCaptures</key>
-		<true/>
+		<false/>
 		<key>notchShowPlayingMusic</key>
 		<true/>
 		<key>notchSilhouette</key>
@@ -1048,7 +1053,7 @@
 		<key>notchTrackChange</key>
 		<true/>
 		<key>notchTranslucentBackground</key>
-		<false/>
+		<true/>
 		<key>notchVolume</key>
 		<true/>
 		<key>notchWatchCondition</key>
@@ -1205,6 +1210,8 @@
 		<string>control+option+command:6</string>
 		<key>preciseVolumeRollerEnabled</key>
 		<false/>
+		<key>preferredInputDevice</key>
+		<string>AppleUSBAudioEngine:Apple, Inc.:EarPods:HDF32LNF45:2</string>
 		<key>previewSize</key>
 		<string>normal</string>
 		<key>quickLauncherHiddenItems</key>
@@ -1245,13 +1252,13 @@
 		<key>quitProtectionQuitDoubleIntervalMs</key>
 		<real>600</real>
 		<key>quitProtectionQuitEnabled</key>
-		<false/>
+		<true/>
 		<key>quitProtectionQuitExceptions</key>
 		<array/>
 		<key>quitProtectionQuitExtraModifier</key>
 		<string>shift</string>
 		<key>quitProtectionQuitHoldDurationMs</key>
-		<real>800</real>
+		<real>250</real>
 		<key>quitProtectionQuitMode</key>
 		<string>hold</string>
 		<key>quitProtectionQuitScope</key>
@@ -1448,7 +1455,7 @@
 		<key>screenshotWatermarkPresets</key>
 		<string>[]</string>
 		<key>screenshotWatermarkStyle</key>
-		<string>{"text":"","opacity":0.4,"color":"white","size":0.3,"anchor":"bottomTrailing","kind":"none","rotation":0}</string>
+		<string>{"opacity":0.4,"anchor":"bottomTrailing","rotation":0,"text":"","kind":"none","color":"white","size":0.3}</string>
 		<key>scrollHorizontalEnabled</key>
 		<false/>
 		<key>scrollHorizontalModifier</key>
@@ -1560,7 +1567,7 @@
 		<key>switcherPreviewExcludedApps</key>
 		<array/>
 		<key>switcherPreviewSize</key>
-		<string>normal</string>
+		<string>small</string>
 		<key>switcherScreenPlacement</key>
 		<string>pointer</string>
 		<key>switcherSearchPinEnabled</key>
@@ -1598,7 +1605,7 @@
 		<key>uninstallerCommandBarEnabled</key>
 		<false/>
 		<key>uninstallerWatchesTrash</key>
-		<false/>
+		<true/>
 		<key>updateHighlightsSeenVersion</key>
 		<string>3.4.0</string>
 		<key>urlCleanerCustomParameters</key>
