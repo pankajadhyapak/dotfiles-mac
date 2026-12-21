@@ -20,6 +20,8 @@ focus-follows-mouse = false  # the window under the pointer takes focus once it 
 
 # An empty TAGWM_WINDOW_ID means the view has no window.
 [hooks]
+# Start the bar with tagwm (tagwm is the login item); open -a does nothing if StableBar already runs.
+startup = 'open -a StableBar'
 tag-changed = '''
 [ -z "$TAGWM_WINDOW_ID" ] || exit 0
 case "$TAGWM_VIEW" in
