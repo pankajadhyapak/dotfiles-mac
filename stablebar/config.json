@@ -11,8 +11,9 @@
     "offset": 0,
     "height": 32,
     "keepWindowsClear": false,
-    "appearance": null,
-    "motion": "bouncy"
+    "appearance": "dark",
+    "motion": "bouncy",
+    "textFollowsBackground": false
   },
   "defaults": {
     "fontName": "Ioskeley Mono",
@@ -189,6 +190,9 @@
         "defaults": {
           "fontName": "Ioskeley Mono",
           "paddingVertical": 4
+        },
+        "bar": {
+          "followsWallpaper": false
         }
       },
       "name": "Clear edits",
