@@ -13,6 +13,8 @@ export DOTFILES="$HOME/.dotfiles"
 
 export EDITOR="nvim"
 export VISUAL="nvim"
+# GUI editor for Finder > Quick Actions > Open in Editor (an app name for open -a): RSCode, "Visual Studio Code", Zed
+export GUI_EDITOR="RSCode"
 
 #homebrew
 [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
