@@ -15,45 +15,15 @@
     "motion": "bouncy"
   },
   "defaults": {
-    "fontName": "JetBrainsMono Nerd Font",
-    "fontWeight": "bold",
+    "fontName": "Ioskeley Mono",
     "fontSize": 14,
-    "paddingHorizontal": 2
+    "paddingHorizontal": 4
   },
   "widgets": [
     {
       "id": "apple",
       "type": "appleMenu",
       "position": "left"
-    },
-    {
-      "id": "wifi",
-      "type": "wifi",
-      "position": "right",
-      "layout": {
-        "type": "symbol",
-        "source": "icon"
-      }
-    },
-    {
-      "id": "battery",
-      "type": "script",
-      "position": "right",
-      "command": "\"$CONFIG_DIR/battery.sh\"",
-      "interval": 120,
-      "events": [
-        "powerSourceChange",
-        "wake"
-      ],
-      "layout": {
-        "type": "image",
-        "source": "image",
-        "fit": "fit",
-        "style": {
-          "width": 34,
-          "height": 15
-        }
-      }
     },
     {
       "id": "clock",
@@ -83,7 +53,56 @@
       "id": "widget-f3d90c40",
       "position": "right",
       "type": "quickToggles",
-      "display": "all"
+      "display": "all",
+      "tiles": [
+        "wifi",
+        "bluetooth",
+        "keepAwake",
+        "brightness",
+        "darkMode",
+        "nightShift",
+        "trueTone",
+        "mirror",
+        "desktopIcons",
+        "dockAutohide",
+        "microphone",
+        "lockScreen",
+        "colorPicker",
+        "cameraMirror",
+        "emptyTrash",
+        "ejectDisks"
+      ]
+    },
+    {
+      "id": "widget-a8d5acc7",
+      "position": "right",
+      "type": "menuBarItems",
+      "display": "all",
+      "shown": [
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.wifi"
+        }
+      ],
+      "hidden": [
+        "symbol"
+      ]
+    },
+    {
+      "id": "widget-6fe31a2c",
+      "position": "right",
+      "type": "menuBarItems",
+      "display": "all",
+      "hidden": [
+        "symbol"
+      ],
+      "shown": [
+        {
+          "app": "com.apple.controlcenter",
+          "item": "com.apple.menuextra.battery",
+          "display": "live"
+        }
+      ]
     }
   ],
   "packages": [
@@ -122,26 +141,60 @@
     "tagwm-app",
     "weather",
     "data",
-    "wifi",
-    "battery",
-    "clock",
-    "widget-19a39155",
+    "widget-6fe31a2c",
+    "widget-a8d5acc7",
     "widget-4ef1204c",
     "widget-f3d90c40",
-    "ai-usage"
+    "ai-usage",
+    "clock",
+    "widget-19a39155"
   ],
   "widgetOverrides": {
     "ai-usage": {
       "enabled": true,
-      "position": "right",
-      "style": {
-        "paddingTrailing": 12
-      }
+      "position": "right"
     },
     "weather": {
       "enabled": true,
       "position": "right",
       "display": "all"
     }
-  }
+  },
+  "profiles": [
+    {
+      "configuration": {
+        "widgetOverrides": {
+          "widget-19a39155": {
+            "style": {
+              "paddingTrailing": 12,
+              "foreground": {
+                "dark": "@token.warning",
+                "light": "@token.text"
+              }
+            }
+          },
+          "widget-6fe31a2c": {
+            "style": {
+              "paddingHorizontal": 0,
+              "paddingVertical": 0
+            }
+          },
+          "widget-a8d5acc7": {
+            "style": {
+              "paddingHorizontal": 0,
+              "paddingVertical": 0
+            }
+          }
+        },
+        "defaults": {
+          "fontName": "Ioskeley Mono",
+          "paddingVertical": 4
+        }
+      },
+      "name": "Clear edits",
+      "when": {
+        "theme": "clear"
+      }
+    }
+  ]
 }
