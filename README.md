@@ -39,6 +39,7 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `rex/` | `~/.config/rex` (`init.lua`: shared helpers and the Claude tab action; `work.lua`, the work actions, is local and not tracked) |
 | `stablebar/` | `~/.config/stablebar` (StableBar bar; `tagwm-stream.py` streams tagwm's tags, layout and focused app to it) |
 | `tinycast/settings.json` | `~/.config/tinycast/settings.json` |
+| `ardia/config.json` | `~/.config/ardia/config.json` (Ardia applies it at launch and on change; work site searches stay in Settings) |
 | `mole/` | `~/.config/mole` (only `whitelist` is tracked) |
 | `rgitlight/themes/` | `~/.config/rgitlight/themes` |
 | `rgitlight/settings.json` | `~/.config/rgitlight/settings.json` |

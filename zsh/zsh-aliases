@@ -61,3 +61,12 @@ alias audiofix="sudo killall coreaudiod"
 
 # Clear the macOS DNS cache (for example a cached "not found" for a new domain).
 alias dnskill="sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
+
+# Copy Ardia's UI settings into ardia/config.json (only values that differ from the defaults). Run before you quit Ardia.
+# Left out: customSiteSearches (work URLs, public repo), copyUrlHintsShown and sidebarWidth (UI state).
+ardia-sync() {
+  jq -n --argjson s "$(ardia call settings.schema --json)" --argjson l "$(ardia call settings.get --json)" \
+    '[$s[] | select(.key | IN("customSiteSearches","copyUrlHintsShown","sidebarWidth") | not)
+     | select($l[.key] != .default) | {(.key): $l[.key]}] | add' > "$HOME/.dotfiles/ardia/config.json.tmp" &&
+    mv "$HOME/.dotfiles/ardia/config.json.tmp" "$HOME/.dotfiles/ardia/config.json"
+}

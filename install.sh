@@ -111,6 +111,10 @@ ln -s "$DOTFILES/stablebar" "$XDG_CONFIG_HOME"
 mkdir -p "$XDG_CONFIG_HOME/tinycast"
 ln -sf "$DOTFILES/tinycast/settings.json" "$XDG_CONFIG_HOME/tinycast/settings.json"
 
+#ardia: the file only; Ardia keeps its CLI plugin in ~/.config/ardia/plugins. A key not in the file keeps its Settings value.
+mkdir -p "$XDG_CONFIG_HOME/ardia"
+ln -sf "$DOTFILES/ardia/config.json" "$XDG_CONFIG_HOME/ardia/config.json"
+
 #vorssaint: not linked. It applies ~/.config/vorssaint/settings.plist at each launch, over changes not saved to it.
 # vorssaint/settings.plist is a manual backup: Settings > Import settings / Export settings.
 
