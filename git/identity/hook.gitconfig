@@ -1,0 +1,13 @@
+# Commit email and co-author guards, included from ~/.gitconfig (~/.config/git/identity links to dotfiles/git/identity).
+# work.gitconfig (gitignored) sets work.org and the work email for that org's repos.
+[include]
+	path = work.gitconfig
+
+[hook "commit-email"]
+	command = ~/.config/git/identity/check-email.sh
+	event = pre-commit
+
+# No co-author trailers outside work repos
+[hook "no-coauthor"]
+	command = ~/.config/git/identity/check-coauthor.sh
+	event = commit-msg

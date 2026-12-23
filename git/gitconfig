@@ -10,3 +10,4 @@
 	excludesfile = ~/.gitignore
 [include]
 	path = ~/.config/git/hooks.gitconfig
+	path = ~/.config/git/identity/hook.gitconfig

@@ -8,3 +8,8 @@
 	# Homebrew's bin on PATH for GUI apps (Obsidian, Git GUIs) that start without the shell's PATH.
 	command = PATH=\"/opt/homebrew/bin:$PATH\" gitleaks git --pre-commit --staged --redact --no-banner -v
 	event = pre-commit
+
+# Refuse a push to main or master in work repositories (work.org in git/identity/work.gitconfig; PRs only). Skip once with --no-verify.
+[hook "no-main-push"]
+	command = ~/.dotfiles/git/hooks/no-main-push.sh
+	event = pre-push

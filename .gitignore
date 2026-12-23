@@ -10,3 +10,4 @@ stablebar/data.sh
 stablebar/widgets/data.json
 stablebar/ai-usage-*
 stablebar/packages/
+git/identity/work*.gitconfig

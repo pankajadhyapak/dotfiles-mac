@@ -37,6 +37,8 @@ ln -sf "$DOTFILES/git/gitignore" "$HOME/.gitignore"
 # global hooks (gitleaks), included from gitconfig
 mkdir -p "$XDG_CONFIG_HOME/git"
 ln -sf "$DOTFILES/git/hooks.gitconfig" "$XDG_CONFIG_HOME/git/hooks.gitconfig"
+# commit email and co-author hooks. identity/work.gitconfig and work-user.gitconfig (work org and email) are gitignored: copy them from the old Mac
+ln -sfn "$DOTFILES/git/identity" "$XDG_CONFIG_HOME/git/identity"
 [ -f "$HOME/.gitconfig" ] || cp "$DOTFILES/git/gitconfig" "$HOME/.gitconfig"
 
 #docker

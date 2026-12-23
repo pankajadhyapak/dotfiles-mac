@@ -44,7 +44,8 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `rgitlight/settings.json` | `~/.config/rgitlight/settings.json` |
 | `docker/config.json` | `~/.docker/config.json` (copied when missing, not linked) |
 | `git/gitignore` | `~/.gitignore` |
-| `git/hooks.gitconfig` | `~/.config/git/hooks.gitconfig` (gitleaks pre-commit hook) |
+| `git/hooks.gitconfig` | `~/.config/git/hooks.gitconfig` (gitleaks pre-commit, no push to main or master in work repos) |
+| `git/identity` | `~/.config/git/identity` (commit email and co-author hooks; `work.gitconfig` and `work-user.gitconfig` hold the work org and email and are gitignored, so copy them by hand) |
 | `git/gitconfig` | copied to `~/.gitconfig` only if it doesn't exist |
 | `vscode.json` | VS Code `settings.json` |
 | `vscode.json` | RSCode `settings.json` |
@@ -58,6 +59,33 @@ Anything that belongs to one machine — work aliases, project variables — goe
 
 Three files are deliberately not tracked: `local.zsh`, `secrets.zsh` and `sketchybar/plugins/data.sh`
 (the `data` bar item stays blank without it).
+
+### Work git identity
+
+The work GitHub org and the work email stay out of the repo, in two gitignored files in `git/identity/`.
+Without them, every repo counts as personal: commits use the personal email from `~/.gitconfig`, and
+the push block for main and master doesn't run. Copy them from the old Mac, or create them:
+
+```sh
+org=my-work-org          # the GitHub org of the work repos
+email=me@work.example    # the work commit email
+
+cat > ~/.dotfiles/git/identity/work.gitconfig <<EOF
+[work]
+	org = $org
+[includeIf "hasconfig:remote.*.url:https://github.com/$org/**"]
+	path = work-user.gitconfig
+[includeIf "hasconfig:remote.*.url:git@github.com:$org/**"]
+	path = work-user.gitconfig
+EOF
+
+cat > ~/.dotfiles/git/identity/work-user.gitconfig <<EOF
+[user]
+	email = $email
+EOF
+```
+
+Check it in a work repo: `git config work.org` prints the org, and `git config user.email` prints the work email.
 
 ## Keys
 
