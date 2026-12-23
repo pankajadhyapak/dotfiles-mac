@@ -2,8 +2,6 @@
 
 ### Using
 
-- [AeroSpace](https://github.com/nikitabobko/AeroSpace) — tiling window manager
-- [SketchyBar](https://github.com/FelixKratz/SketchyBar) — top bar
 - [Ghostty](https://ghostty.org) — terminal, with [tmux](https://github.com/tmux/tmux)
 - zsh — no framework; plugins are cloned on first start
 - [Atuin](https://atuin.sh) — shell history
@@ -32,8 +30,6 @@ Dev dependencies (PHP tools, Terraform, Go via gobrew): `./dev.sh`
 | `zsh/.zshenv` | `~/.zshenv` |
 | `ghostty/` | `~/.config/ghostty` |
 | `tmux/` | `~/.config/tmux` |
-| `aerospace/` | `~/.config/aerospace` |
-| `sketchybar/` | `~/.config/sketchybar` |
 | `atuin/config.toml` | `~/.config/atuin/config.toml` |
 | `tagwm/tagwm.toml` | `~/.config/tagwm/tagwm.toml` |
 | `rex/` | `~/.config/rex` (`init.lua`: shared helpers and the Claude tab action; `work.lua`, the work actions, is local and not tracked) |
@@ -58,7 +54,7 @@ Anything that belongs to one machine — work aliases, project variables — goe
 `~/.config/zsh/local.zsh`. Secrets (API keys, tokens) go in `~/.config/zsh/secrets.zsh`.
 `zshrc` sources both last, in that order. `install.sh` creates both with `chmod 600`. Neither is committed.
 
-Three files are deliberately not tracked: `local.zsh`, `secrets.zsh` and `sketchybar/plugins/data.sh`
+Three files are deliberately not tracked: `local.zsh`, `secrets.zsh` and `stablebar/data.sh`
 (the `data` bar item stays blank without it).
 
 ### Work git identity
@@ -92,10 +88,6 @@ Check it in a work repo: `git config work.org` prints the org, and `git config u
 
 | Keys | Action |
 |---|---|
-| `cmd-1` … `cmd-0` | AeroSpace: go to workspace 1–10 |
-| `hyper-1` … `hyper-0` | AeroSpace: move window to workspace and follow |
-| `alt-h/j/k/l` | AeroSpace: focus; with `shift` move, with `ctrl` join |
-| `alt-r` | AeroSpace: resize mode (`h/j/k/l`, `esc` to leave) |
 | `ctrl-b` | tmux prefix; Ghostty's `cmd` shortcuts send prefix combos (see `ghostty/config`) |
 | `ctrl-e` | zsh: edit the command line in `$EDITOR` |
 

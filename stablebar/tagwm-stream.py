@@ -38,7 +38,7 @@ def output(state):
         tags.append({
             # one of the two fields, so the config can style the current tag with the theme's tokens
             ("current" if view & bit else "other"): str(n),
-            # left click views the tag, right click adds it to the view (as in the SketchyBar config)
+            # left click views the tag, right click adds it to the view
             "cmd": f'[ "$BUTTON" = right ] && "{TAGWM}" toggleview {n} || "{TAGWM}" view {n}',
         })
     app, title = state.get("APP", ""), state.get("TITLE", "")

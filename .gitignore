@@ -3,7 +3,6 @@
 Brewfile.lock.json
 .code-intelligence
 .claude
-sketchybar/plugins/data.sh
 nvim/nvim-pack-lock.json
 rex/work.lua
 stablebar/data.sh

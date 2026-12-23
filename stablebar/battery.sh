@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
-# StableBar script widget: a macOS-style battery with the percentage cut out of the fill
-# (from sketchybar/plugins/battery.sh). Drawn with ImageMagick at 2x (68x30 px), shown at 34x15 pt.
+# StableBar script widget: a macOS-style battery with the percentage cut out of the fill.
+# Drawn with ImageMagick at 2x (68x30 px), shown at 34x15 pt.
 
 BATT=$(pmset -g batt)
 PCT=$(echo "$BATT" | grep -Eo '[0-9]+%' | head -1 | tr -d '%')

@@ -130,18 +130,9 @@ ln -sf "$DOTFILES/rgitlight/settings.json" "$XDG_CONFIG_HOME/rgitlight/settings.
 rm -rf "$XDG_CONFIG_HOME/rgitlight/themes"
 ln -s "$DOTFILES/rgitlight/themes" "$XDG_CONFIG_HOME/rgitlight/themes"
 
-#Aersospace
-rm -rf "$XDG_CONFIG_HOME/aerospace"
-ln -s "$DOTFILES/aerospace" "$XDG_CONFIG_HOME"
-
 #tmux
 rm -rf "$XDG_CONFIG_HOME/tmux"
 ln -s "$DOTFILES/tmux" "$XDG_CONFIG_HOME"
-
-#sketchybar
-rm -rf "$XDG_CONFIG_HOME/sketchybar"
-ln -s "$DOTFILES/sketchybar" "$XDG_CONFIG_HOME"
-chmod -R +x "$DOTFILES/sketchybar"
 
 touch ${HOME}/.hushlogin
 

@@ -65,10 +65,10 @@ defaults write com.apple.dock expose-group-apps -bool true
 # Rearrange automatically
 defaults write com.apple.dock "mru-spaces" -bool "false"
 
-# Turn off "Displays have separate Spaces" (AeroSpace needs this)
+# Turn off "Displays have separate Spaces" (the tiling window manager needs this)
 defaults write com.apple.spaces spans-displays -bool true
 
-# Do not switch Spaces when an app is activated (AeroSpace handles this)
+# Do not switch Spaces when an app is activated (the tiling window manager handles this)
 defaults write NSGlobalDomain AppleSpacesSwitchOnActivate -bool false
 defaults write com.apple.dock workspaces-auto-swoosh -bool false
 

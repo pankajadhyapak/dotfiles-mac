@@ -14,7 +14,7 @@ border-width = 2            # focused window border, points
 border-color = '#2563eb'
 border-radius = 12          # border corner radius, to match macOS window corners
 snap = 32                   # drag distance before a tiled window moves (drop on another to swap) or floats (resize)
-bar-height = 32             # SketchyBar strip; the menu bar is hidden
+bar-height = 32             # StableBar strip; the menu bar is hidden
 mouse-modifier = 'hyper'   # Hyper (Caps Lock, hyper-key below) + drag moves, + right drag resizes
 focus-follows-mouse = false  # the window under the pointer takes focus once it stops
 
@@ -33,7 +33,7 @@ case "$TAGWM_VIEW" in
 esac
 '''
 
-# Values are tagwm commands, the same as `tagwm <command>` from a terminal or a SketchyBar click.
+# Values are tagwm commands, the same as `tagwm <command>` from a terminal or a StableBar click.
 # Modifiers: alt, shift, ctrl, cmd. Tags are 1 to 9; 0 is all tags.
 [keys]
 # Everything on Hyper (Caps Lock, hyper-key above; hyper = ctrl-alt-shift-cmd), so alt is free for apps again:

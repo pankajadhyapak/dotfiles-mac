@@ -2,12 +2,10 @@ tap "anomalyco/tap", trusted: true
 tap "bufbuild/buf", trusted: true
 tap "cristipufu/tap", trusted: { casks: ["strata"] }
 tap "crmne/tap"
-tap "felixkratz/formulae", trusted: true
 tap "incoai/tap"
 tap "libracoder/kiri"
 tap "local/pins"
 tap "macos-fuse-t/cask"
-tap "nikitabobko/tap", trusted: true
 tap "stripe/stripe-cli", trusted: true
 tap "teamookla/speedtest", trusted: true
 # Static checker for GitHub Actions workflow files
@@ -190,8 +188,6 @@ brew "zig"
 brew "zoxide"
 # The best way of working with Protocol Buffers.
 brew "bufbuild/buf/buf", trusted: true
-# Custom macOS statusbar with shell plugin, interaction and graph support
-brew "felixkratz/formulae/sketchybar", args: ["HEAD"], trusted: true
 # Local inference engine for Apple silicon, built around the model
 brew "incoai/tap/splash", trusted: true
 # Stripe CLI utility
