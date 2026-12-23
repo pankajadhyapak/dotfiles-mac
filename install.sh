@@ -117,6 +117,7 @@ ln -sf "$DOTFILES/ardia/config.json" "$XDG_CONFIG_HOME/ardia/config.json"
 
 #vorssaint: not linked. It applies ~/.config/vorssaint/settings.plist at each launch, over changes not saved to it.
 # vorssaint/settings.plist is a manual backup: Settings > Import settings / Export settings.
+# vorssaint-export (zsh/zsh-aliases) writes the same export from the live settings.
 
 #finder Quick Actions (right click > Quick Actions): Copy Path, Open in Editor ($GUI_EDITOR in zsh/.zshenv).
 # copied, not linked: macOS doesn't register linked workflows reliably

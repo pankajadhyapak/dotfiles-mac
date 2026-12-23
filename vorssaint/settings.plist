@@ -20,12 +20,14 @@
 		<string>[]</string>
 		<key>appVolumes</key>
 		<dict>
+			<key>com.pankaj.StreamVault.mac</key>
+			<real>0.69543087121212122</real>
 			<key>com.t3tools.t3code</key>
-			<real>0.041043650358915329</real>
+			<real>0.20259232551830617</real>
 			<key>com.voprex.gotemail</key>
-			<real>0.15206676721572876</real>
+			<real>0.3899573863636363</real>
 			<key>me.paolino.fastsapp</key>
-			<real>0.040995702147483826</real>
+			<real>0.20247395424469741</real>
 		</dict>
 		<key>audioPriorityDeviceNames</key>
 		<dict/>
@@ -481,7 +483,7 @@
 		<key>killProcessSortBy</key>
 		<string>cpu</string>
 		<key>lastUpdateIntroVersion</key>
-		<string>3.4.6</string>
+		<string>3.4.7</string>
 		<key>launchAtLoginWanted</key>
 		<true/>
 		<key>linearScrollEnabled</key>
@@ -1537,7 +1539,7 @@
 		<key>superKeySource</key>
 		<string>capsLock</string>
 		<key>supportUpdateIntroVersion</key>
-		<string>3.4.6-support</string>
+		<string>3.4.7-support</string>
 		<key>switcherAllWindowsShortcut</key>
 		<string>option:48</string>
 		<key>switcherAllWindowsShortcutEnabled</key>
@@ -1766,7 +1768,7 @@
 		<false/>
 	</dict>
 	<key>vorssaintBackupAppVersion</key>
-	<string>3.4.6</string>
+	<string>3.4.7</string>
 	<key>vorssaintBackupVersion</key>
 	<integer>1</integer>
 </dict>

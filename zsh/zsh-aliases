@@ -70,3 +70,7 @@ ardia-sync() {
      | select($l[.key] != .default) | {(.key): $l[.key]}] | add' > "$HOME/.dotfiles/ardia/config.json.tmp" &&
     mv "$HOME/.dotfiles/ardia/config.json.tmp" "$HOME/.dotfiles/ardia/config.json"
 }
+
+# Export Vorssaint's live settings to vorssaint/settings.plist and ~/.config/vorssaint/settings.plist
+# (Vorssaint applies that file at launch, so run this after a change in its Settings).
+alias vorssaint-export="python3 ~/.dotfiles/vorssaint/export.py"
