@@ -20,7 +20,7 @@ alias vim="nvim"
 alias gmv="go mod vendor"
 alias nc="n ~/.config"
 alias h="history 0 | sed 's/^[ ]*[0-9]\+[ ]*//' | fzf --layout=reverse --height 50% --tac | pbcopy"
-alias update='brew update; brew upgrade --yes; brew cleanup'   # --yes: Homebrew 7 asks before an upgrade
+alias update='brew update; brew upgrade --yes; brew cleanup; npm update -g'   # --yes: Homebrew 7 asks before an upgrade
 alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
 # --------------------------------------------
 alias g="lazygit"

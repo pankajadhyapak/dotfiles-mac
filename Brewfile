@@ -52,6 +52,8 @@ brew "fclones"
 brew "fd"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
+# Firebase command-line tools
+brew "firebase-cli"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -168,6 +170,8 @@ brew "watch"
 brew "wget"
 # Library to create, extract, and modify Windows Imaging files
 brew "wimlib"
+# CLI tool for Cloudflare Workers
+brew "wrangler"
 # HTTP benchmarking tool
 brew "wrk"
 # Generate your Xcode project from a spec file and your folder structure
@@ -290,6 +294,7 @@ mas "Apple Configurator", id: 1037126344
 mas "AusweisApp", id: 948660805
 mas "BasicClips", id: 6781124119
 mas "HP", id: 1474276998
+mas "Renamer", id: 6840501754
 mas "S3", id: 6447647340
 mas "Slack", id: 803453959
 mas "SmartDNSProxy", id: 1471096079
@@ -332,10 +337,6 @@ vscode "weekit.flutter-assets-gen2"
 vscode "zhuangtongfa.material-theme"
 npm "@google/gemini-cli"
 npm "@googleworkspace/cli"
-npm "@houtini/gemini-mcp"
-npm "@immich/cli"
-npm "firebase-tools"
 npm "flutter-mcp"
 npm "playwright"
 npm "sharp"
-npm "wrangler"
