@@ -1,4 +1,4 @@
--- Rex config. After a change: rex config check && rex config reload.
+™-- Rex config. After a change: rex config check && rex config reload.
 
 -- Shared helpers, global so the files required below can use them.
 lib = {}
@@ -65,6 +65,11 @@ rex.action{
 
 -- shift+cmd+c replaces Rex's Enter Copy Mode (still in the command palette).
 rex.bind("shift+cmd+c", "claude_tab")
+
+-- Go to tab: alt+1..8, alt+9 = last tab. The app's cmd+number menu shortcuts stay (rex.unbind can't reach them).
+for i = 1, 9 do
+  rex.bind("alt+" .. i, "client.tab.goto", { index = i == 9 and -1 or i })
+end
 
 -- work.lua (work actions) is local and not committed: load it only when present.
 local ok, err = pcall(require, "work")
