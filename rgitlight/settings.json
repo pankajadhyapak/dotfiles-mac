@@ -1,6 +1,6 @@
 {
   "theme": "vs-code-dark-modern",
-  "editor": "com.microsoft.VSCode",
+  "editor": "com.rokartur.rscode",
   "terminal": "com.mitchellh.ghostty",
   "default_diff_layout": "unified",
   "hide_whitespace_changes": false,

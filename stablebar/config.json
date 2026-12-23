@@ -123,7 +123,7 @@
         "resetTimes": "Hide",
         "updates": "Every 5 minutes"
       },
-      "version": "1.6.1"
+      "version": "1.6.5"
     },
     {
       "enabled": true,
@@ -132,7 +132,7 @@
         "location": "berlin",
         "units": "metric"
       },
-      "version": "1.0.3"
+      "version": "1.0.4"
     }
   ],
   "widgetOrder": [

@@ -10,6 +10,7 @@ font-size = 15
 # Window
 adjust-cell-height = 18
 macos-titlebar-style = hidden
+macos-window-shadow = false
 background-opacity = 0.99
 
 # Scrollback
